@@ -7,10 +7,9 @@
   <meta name="description" content="Adam Mucoffa builds maps, dashboards, and tools out of public data. Three flagship projects, open source contributions, and a way to get in touch.">
   <meta name="theme-color" content="#070a12">
   <meta name="color-scheme" content="dark">
+  <meta name="author" content="Adam Mucoffa">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://adammucoffa.com/">
-  <link rel="alternate" hreflang="en" href="https://adammucoffa.com/">
-  <link rel="alternate" hreflang="id" href="https://adammucoffa.com/?lang=id">
-  <link rel="alternate" hreflang="x-default" href="https://adammucoffa.com/">
 
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://adammucoffa.com/">
@@ -37,12 +36,36 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Adam Mucoffa",
-    "url": "https://adammucoffa.com/",
-    "email": "mailto:adammucoffa@gmail.com",
-    "sameAs": ["https://github.com/Avalon2222"],
-    "knowsAbout": ["Data visualization", "Geospatial analysis", "Data engineering", "Python", "TypeScript"]
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://adammucoffa.com/#website",
+        "url": "https://adammucoffa.com/",
+        "name": "Adam Mucoffa",
+        "alternateName": ["adammucoffa", "adammucoffa.com"],
+        "inLanguage": ["en", "id"],
+        "publisher": { "@id": "https://adammucoffa.com/#person" }
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": "https://adammucoffa.com/#profile",
+        "url": "https://adammucoffa.com/",
+        "name": "Adam Mucoffa",
+        "isPartOf": { "@id": "https://adammucoffa.com/#website" },
+        "mainEntity": { "@id": "https://adammucoffa.com/#person" }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://adammucoffa.com/#person",
+        "name": "Adam Mucoffa",
+        "alternateName": "adammucoffa",
+        "url": "https://adammucoffa.com/",
+        "image": "https://adammucoffa.com/og.jpg",
+        "email": "mailto:adammucoffa@gmail.com",
+        "sameAs": ["https://github.com/Avalon2222"],
+        "knowsAbout": ["Data visualization", "Geospatial analysis", "Data engineering", "Python", "TypeScript"]
+      }
+    ]
   }
   </script>
 </head>

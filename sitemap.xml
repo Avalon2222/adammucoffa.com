@@ -1,9 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://adammucoffa.com/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://adammucoffa.com/"/>
-    <xhtml:link rel="alternate" hreflang="id" href="https://adammucoffa.com/?lang=id"/>
     <lastmod>2026-12-01</lastmod>
   </url>
 </urlset>
