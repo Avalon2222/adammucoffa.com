@@ -45,13 +45,16 @@
 
   /* ---------- Markdown sederhana ke DOM ---------- */
 
-  var POLA_SISIP = /\*\*([^*]+?)\*\*|\[([^\]]+)\]\((https:\/\/[^\s)]+)\)|(https:\/\/[^\s<>()\]]*[^\s<>()\].,!?;:'"])|`([^`]+)`/g;
+  // tautan hanya boleh https atau mailto; skema lain (javascript:, data:) dibiarkan jadi teks biasa
+  var POLA_SISIP = /\*\*([^*]+?)\*\*|\[([^\]]+)\]\(((?:https:\/\/|mailto:)[^\s)]+)\)|(https:\/\/[^\s<>()\]]*[^\s<>()\].,!?;:'"])|`([^`]+)`/g;
 
   function tautan(teks, url) {
     var a = doc.createElement("a");
     a.href = url;
-    a.target = "_blank";
-    a.rel = "noopener";
+    if (url.indexOf("mailto:") !== 0) {
+      a.target = "_blank";
+      a.rel = "noopener";
+    }
     a.textContent = teks;
     return a;
   }
