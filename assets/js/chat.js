@@ -46,7 +46,7 @@
   /* ---------- Markdown sederhana ke DOM ---------- */
 
   // tautan hanya boleh https atau mailto; skema lain (javascript:, data:) dibiarkan jadi teks biasa
-  var POLA_SISIP = /\*\*([^*]+?)\*\*|\[([^\]]+)\]\(((?:https:\/\/|mailto:)[^\s)]+)\)|(https:\/\/[^\s<>()\]]*[^\s<>()\].,!?;:'"])|`([^`]+)`/g;
+  var POLA_SISIP = /\*\*([^*]+?)\*\*|\[([^\]]+)\]\(((?:https:\/\/|mailto:)[^\s)]+)\)|(https:\/\/[^\s<>()\]]*[^\s<>()\].,!?;:'"])|`([^`]+)`|([A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,})/g;
 
   function tautan(teks, url) {
     var a = doc.createElement("a");
@@ -62,23 +62,26 @@
   function sisipkan(induk, teks) {
     var terakhir = 0;
     var cocok;
-    POLA_SISIP.lastIndex = 0;
-    while ((cocok = POLA_SISIP.exec(teks))) {
+    // pola sendiri per panggilan, karena teks tebal diurai lagi (email atau tautan di dalam **...**)
+    var pola = new RegExp(POLA_SISIP.source, "g");
+    while ((cocok = pola.exec(teks))) {
       if (cocok.index > terakhir) induk.appendChild(doc.createTextNode(teks.slice(terakhir, cocok.index)));
       if (cocok[1] !== undefined) {
         var tebal = doc.createElement("strong");
-        tebal.textContent = cocok[1];
+        sisipkan(tebal, cocok[1]);
         induk.appendChild(tebal);
       } else if (cocok[2] !== undefined) {
         induk.appendChild(tautan(cocok[2], cocok[3]));
       } else if (cocok[4] !== undefined) {
         induk.appendChild(tautan(cocok[4].replace(/^https:\/\/(www\.)?/, "").replace(/\/$/, ""), cocok[4]));
-      } else {
+      } else if (cocok[5] !== undefined) {
         var kode = doc.createElement("code");
         kode.textContent = cocok[5];
         induk.appendChild(kode);
+      } else {
+        induk.appendChild(tautan(cocok[6], "mailto:" + cocok[6]));
       }
-      terakhir = POLA_SISIP.lastIndex;
+      terakhir = pola.lastIndex;
     }
     if (terakhir < teks.length) induk.appendChild(doc.createTextNode(teks.slice(terakhir)));
   }
@@ -150,7 +153,9 @@
       if (peran === "user") el.textContent = teks;
       else el.appendChild(gambar(teks));
       log.appendChild(el);
-      gulirBawah();
+      // jawaban yang lebih tinggi dari jendelanya dibaca dari awal, bukan dari ujung bawah
+      if (peran !== "user" && el.offsetHeight > log.clientHeight - 24) log.scrollTop = el.offsetTop - 12;
+      else gulirBawah();
       return el;
     }
 
