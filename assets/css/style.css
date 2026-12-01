@@ -498,10 +498,6 @@ h2 {
   object-fit: cover;
   object-position: top;
 }
-/* tangkapan layar bertema terang diredupkan sedikit supaya gak menyilaukan di halaman gelap */
-.shot-light img {
-  filter: brightness(0.9);
-}
 
 h3 {
   margin-top: 14px;
