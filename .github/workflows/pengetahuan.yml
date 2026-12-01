@@ -1,0 +1,42 @@
+name: Pengetahuan Concierge
+
+# Bangun ulang api/_pengetahuan.json dari semua repo publik tiap minggu, supaya asisten di situs ikut tahu
+# proyek baru dan README yang berubah. Kalau isinya berubah, hasilnya di-commit dan Vercel deploy sendiri.
+on:
+  schedule:
+    - cron: "23 2 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pengetahuan
+  cancel-in-progress: false
+
+jobs:
+  bangun:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Bangun ulang pengetahuan
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/bangun_pengetahuan.mjs
+      - name: Tes asisten dengan data baru
+        run: node tests/uji_chat.js
+      - name: Simpan kalau berubah
+        run: |
+          if git diff --quiet -- api/_pengetahuan.json; then
+            echo "Tidak ada perubahan."
+            exit 0
+          fi
+          git config user.name "Avalon2222"
+          git config user.email "adammucoffa@gmail.com"
+          git add api/_pengetahuan.json
+          git commit -m "Perbarui pengetahuan Concierge"
+          git push

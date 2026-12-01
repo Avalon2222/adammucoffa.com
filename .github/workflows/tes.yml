@@ -1,0 +1,23 @@
+name: Tes
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  tes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Periksa sintaks
+        run: |
+          node --check api/chat.js
+          node --check assets/js/main.js
+          node --check assets/js/chat.js
+      - name: Tes asisten
+        run: node tests/uji_chat.js

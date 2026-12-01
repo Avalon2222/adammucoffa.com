@@ -1,6 +1,6 @@
 /*
  * Dua bahasa (EN/ID), kartu pemilih bahasa di kunjungan pertama, efek muncul saat digulir,
- * dan status PR open source yang dicek langsung ke GitHub.
+ * dan status PR open source yang dicek langsung ke GitHub. Jendela obrolan ada di chat.js.
  *
  * Teks English ada di index.html (itu juga yang dibaca mesin pencari). Teks Indonesia ada di kamus ID
  * di bawah, dengan kunci yang sama seperti atribut data-i18n. Bawaannya English; pilihan pengunjung
@@ -66,7 +66,12 @@
     foot_top: "Kembali ke atas",
     pick_title: "Pilih bahasa",
     pick_hint: "Bisa diganti kapan saja dari bar atas.",
-    close: "Tutup"
+    close: "Tutup",
+    chat_fab_sub: "Tanya soal karya saya",
+    chat_label: "Pertanyaan Anda",
+    chat_ph: "Tanya soal proyek, atau apa saja",
+    chat_send: "Kirim",
+    chat_note: "Jawaban bersumber dari repo publik Adam. Pertanyaan dikirim ke model AI, jadi jangan tulis hal pribadi."
   };
 
   var STATUS = {
@@ -126,6 +131,12 @@
       if (teks) el.setAttribute("aria-label", teks);
     });
 
+    doc.querySelectorAll("[data-i18n-ph]").forEach(function (el) {
+      if (el._enPh === undefined) el._enPh = el.getAttribute("placeholder");
+      var teks = lang === "id" ? ID[el.getAttribute("data-i18n-ph")] : el._enPh;
+      if (teks) el.setAttribute("placeholder", teks);
+    });
+
     doc.querySelectorAll("[data-state]").forEach(function (baris) {
       var pil = baris.querySelector("[data-pill]");
       var status = STATUS[baris.getAttribute("data-state")];
@@ -147,6 +158,7 @@
     history.replaceState(null, "", url.pathname + url.search + url.hash);
 
     root.classList.remove("lang-pending");
+    doc.dispatchEvent(new CustomEvent("am:lang", { detail: lang }));
   }
 
   /* ---------- kartu pemilih bahasa ---------- */
@@ -158,6 +170,7 @@
       if (kartu.hidden) return;
       simpan(KUNCI_SUDAH_LIHAT, "1");
       kartu.classList.remove("show");
+      root.classList.remove("picker-open");
       setTimeout(function () {
         kartu.hidden = true;
       }, 480);
@@ -168,6 +181,7 @@
       setTimeout(function () {
         if (baca(KUNCI_BAHASA)) return;
         kartu.hidden = false;
+        root.classList.add("picker-open");
         /* dua frame supaya transisi masuknya jalan setelah display berubah */
         requestAnimationFrame(function () {
           requestAnimationFrame(function () {
