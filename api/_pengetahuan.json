@@ -8,7 +8,7 @@
    "hook": "The front door.",
    "deskripsi": "The front door. Three flagship builds, a trail of upstream patches, and one way to reach me. Bilingual, hand-built, no trackers.",
    "ringkasan": "The front door. Three flagship builds, a trail of upstream patches, and one way to reach me.",
-   "stack": "HTML, Vercel",
+   "stack": "JavaScript, Vercel",
    "live": "https://adammucoffa.com",
    "kode": "https://github.com/Avalon2222/adammucoffa.com",
    "topik": [
@@ -77,7 +77,7 @@
    "judul": "BTC Whale Watch",
    "hook": "Someone always moves first.",
    "deskripsi": "Someone always moves first. Transaksi Bitcoin raksasa dari blockchain publik disandingkan dengan harga per 5 menit: apakah paus menggerakkan harga, atau mengekor?",
-   "ringkasan": "Someone always moves first. A dashboard that catches giant Bitcoin transactions (\"whales\") straight from the public blockchain, lines them up against 5-minute BTC-USD candles, and asks honestly: when a whale moves, does the price follow, or does the whale follow the price? • See every whale as a bubble on the price timeline, with a link to the block explorer. • Measure price moves 15 minutes, 1 hour, and 4 hours later, against an ordinary-moment baseline. • Classify transaction patterns and test busy hours vs quiet hours with Spearman correlation. • Fetch the latest blocks on demand, or run fully offline on the stored dataset.",
+   "ringkasan": "Someone always moves first. A dashboard that catches giant Bitcoin transactions (\"whales\") straight from the public blockchain, lines them up against 5-minute BTC-USD candles, and asks honestly: when a whale moves, does the price follow, or does the whale follow the price? • See every whale as a bubble on the price timeline, with a link to the block explorer. • Measure price moves 15 minutes, 1 hour, and 4 hours later, against an ordinary-moment baseline. • Classify transaction patterns and test busy hours vs quiet hours with Spearman correlation. • Fresh every day: a scheduled GitHub Actions job pulls new blocks and prices and keeps a rolling 7-day window. • Fetch the latest blocks on demand, or run fully offline on the stored dataset.",
    "stack": "Python, pandas, NumPy, Plotly, Streamlit",
    "live": "https://btc-whale-watch.streamlit.app",
    "kode": "https://github.com/Avalon2222/btc-whale-watch",
