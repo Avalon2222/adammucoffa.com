@@ -191,10 +191,11 @@ button {
   border: 1px solid rgba(242, 198, 109, 0.4);
   border-radius: 8px;
   color: var(--gold);
-  font-family: var(--serif);
-  font-size: 17px;
-  line-height: 1;
-  letter-spacing: 0.02em;
+}
+.brand-mark svg {
+  display: block;
+  width: 24px;
+  height: 18px;
 }
 .brand-name {
   font-family: var(--serif);
