@@ -280,6 +280,91 @@
     });
   }
 
+  /* ---------- logo dan "kembali ke atas" ---------- */
+  var gerakHalus = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function pasangKeAtas() {
+    /* header-nya sticky, jadi lompat ke #top saja tidak menggeser halaman: gulir manual ke paling atas */
+    doc.querySelectorAll('a[href="#top"]').forEach(function (tautan) {
+      tautan.addEventListener("click", function (e) {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: gerakHalus ? "smooth" : "auto" });
+        history.replaceState(null, "", location.pathname + location.search);
+      });
+    });
+  }
+
+  /* ---------- menu yang menyala sesuai bagian yang sedang dibaca ---------- */
+  function pasangMenuAktif() {
+    var tautan = Array.prototype.slice.call(doc.querySelectorAll('.nav a[href^="#"]'));
+    var bagian = tautan
+      .map(function (a) {
+        return doc.getElementById(a.getAttribute("href").slice(1));
+      })
+      .filter(Boolean);
+    if (!bagian.length) return;
+
+    var terkunci = null;
+    var jedaKunci = 0;
+    var antre = false;
+
+    function tandai(id) {
+      tautan.forEach(function (a) {
+        if (a.getAttribute("href") === "#" + id) a.setAttribute("aria-current", "location");
+        else a.removeAttribute("aria-current");
+      });
+    }
+
+    function hitung() {
+      antre = false;
+      if (terkunci) return;
+      var garis = window.innerHeight * 0.4;
+      var mentok = window.innerHeight + window.scrollY >= doc.documentElement.scrollHeight - 2;
+      var aktif = "";
+      if (mentok && window.scrollY > 0) {
+        aktif = bagian[bagian.length - 1].id;
+      } else {
+        bagian.forEach(function (el) {
+          var kotak = el.getBoundingClientRect();
+          if (kotak.top <= garis && kotak.bottom > garis) aktif = el.id;
+        });
+      }
+      tandai(aktif);
+    }
+
+    function lepasKunciNanti(ms) {
+      clearTimeout(jedaKunci);
+      jedaKunci = setTimeout(function () {
+        terkunci = null;
+        hitung();
+      }, ms);
+    }
+
+    window.addEventListener(
+      "scroll",
+      function () {
+        /* selama gulir halus dari klik menu, garis emas tetap di tujuan, tidak loncat-loncat */
+        if (terkunci) lepasKunciNanti(160);
+        if (!antre) {
+          antre = true;
+          requestAnimationFrame(hitung);
+        }
+      },
+      { passive: true }
+    );
+    window.addEventListener("resize", hitung);
+
+    tautan.forEach(function (a) {
+      a.addEventListener("click", function () {
+        terkunci = a.getAttribute("href").slice(1);
+        tandai(terkunci);
+        lepasKunciNanti(1200);
+      });
+    });
+
+    hitung();
+  }
+
   function mulai() {
     var tutupKartu = pasangKartu();
     terapkan(lang);
@@ -294,6 +379,8 @@
     });
 
     pasangMuncul();
+    pasangKeAtas();
+    pasangMenuAktif();
     hitungDiterima();
     cekStatusPr();
   }

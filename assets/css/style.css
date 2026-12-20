@@ -210,11 +210,43 @@ button {
   color: var(--muted);
 }
 .nav a {
+  position: relative;
   padding: 6px 0;
   transition: color 0.2s;
 }
-.nav a:hover {
+.nav a:hover,
+.nav a:focus-visible,
+.nav a[aria-current="location"] {
   color: var(--text);
+}
+/* garis emas yang tumbuh dari kiri, sama seperti header ADFA STONES */
+.nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.3s var(--ease);
+}
+.nav a:hover::after,
+.nav a:focus-visible::after,
+.nav a[aria-current="location"]::after {
+  transform: scaleX(1);
+}
+.nav a:active {
+  color: var(--gold);
+}
+.brand-mark {
+  transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+.brand:hover .brand-mark,
+.brand:focus-visible .brand-mark {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px var(--gold-soft);
 }
 @media (min-width: 720px) {
   .nav {
@@ -1343,6 +1375,8 @@ h3 {
     transform: none;
     transition: none;
   }
+  .nav a::after,
+  .brand-mark,
   .picker,
   .chat,
   .fab,
