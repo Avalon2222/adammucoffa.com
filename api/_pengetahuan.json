@@ -1,6 +1,6 @@
 {
  "pemilik": "Avalon2222",
- "jumlah": 28,
+ "jumlah": 44,
  "repo": [
   {
    "nama": "adammucoffa.com",
@@ -20,6 +20,17 @@
     "portfolio",
     "vercel"
    ]
+  },
+  {
+   "nama": "arsenal-core",
+   "judul": "Arsenal Core",
+   "hook": "Arsenal Core: digital studio for small businesses.",
+   "deskripsi": "Arsenal Core: digital studio for small businesses. Websites, AI chatbots, dashboards and automation.",
+   "ringkasan": "Accelerating Digital Frontiers & Advancement The website of ADFA STONES, a two-person digital studio that builds websites, AI chatbots, data dashboards and workflow automations for small businesses, and looks after them every month. Dark navy, gold accents, serif headlines. Fast, private (no trackers, no cookies) and written so that every price is on the page.",
+   "stack": "TypeScript",
+   "live": "https://arsenal-core-five.vercel.app",
+   "kode": "https://github.com/Avalon2222/arsenal-core",
+   "topik": []
   },
   {
    "nama": "blackout-watch",
@@ -220,6 +231,17 @@
    ]
   },
   {
+   "nama": "discord-ai-partner",
+   "judul": "Discord Ai Partner",
+   "hook": "Your AI co-founder in Discord.",
+   "deskripsi": "Your AI co-founder in Discord. Partner brainstorming bisnis yang selalu online, ditenagai Groq.",
+   "ringkasan": "",
+   "stack": "JavaScript",
+   "live": "",
+   "kode": "https://github.com/Avalon2222/discord-ai-partner",
+   "topik": []
+  },
+  {
    "nama": "disinfo-radar",
    "judul": "Disinfo Radar",
    "hook": "Every lie leaves a fingerprint.",
@@ -288,6 +310,25 @@
     "public-finance",
     "python",
     "streamlit"
+   ]
+  },
+  {
+   "nama": "garis-barber",
+   "judul": "Garis Barber",
+   "hook": "💈 Your chair, booked in a minute.",
+   "deskripsi": "💈 Your chair, booked in a minute. Website booking barbershop: slot kosong real-time, pengingat WhatsApp, dan dashboard pemilik. Concept project.",
+   "ringkasan": "Garis is an appointment-booking website for small service businesses, shown as a (fictional) barbershop in South Jakarta. Guests pick a service, a barber (or \"anyone\"), and a time that is genuinely free for the whole appointment, then get a WhatsApp confirmation plus reminders the day before and two hours ahead. They can reschedule or cancel on their own with a booking code. The owner gets a dashboard with every barber's day on one calendar, chair occupancy, expected revenue, the WhatsApp reminder queue and walk-in entry, so online bookings never clash with guests at the door. Built with Next.js and TypeScript, bilingual (ID/EN), no database: the scheduling engine is plain, tested TypeScript.",
+   "stack": "Next.js, TypeScript",
+   "live": "https://garis-barber.vercel.app",
+   "kode": "https://github.com/Avalon2222/garis-barber",
+   "topik": [
+    "barbershop",
+    "booking-system",
+    "nextjs",
+    "scheduling",
+    "typescript",
+    "umkm",
+    "whatsapp"
    ]
   },
   {
@@ -397,6 +438,36 @@
    ]
   },
   {
+   "nama": "ketuk-pos",
+   "judul": "Ketuk Pos",
+   "hook": "Tap. Pay.",
+   "deskripsi": "Tap. Pay. The books close themselves. Kasir kafe dengan QRIS, antrean dapur, stok bahan, dan laporan harian yang terkirim sendiri ke WhatsApp pemilik.",
+   "ringkasan": "Ketuk is a point-of-sale app for cafés and small eateries. The cashier taps items on a tablet, takes cash, QRIS or card in seconds, and the order lands in the bar and kitchen queue. Ingredient stock is deducted from each item's recipe, and every night at 22:05 a daily report goes to the owner's WhatsApp, even if nobody remembers to close the register. It is a concept project by ADFA STONES. The café, Kedai Teduh in Malang, is fictional and every transaction is simulated. Thirty days of sales are generated in the browser from each date, so the reports always look alive without a server. Switch to English with the ENG button, or open the English view directly.",
+   "stack": "TypeScript",
+   "live": "https://ketuk-pos.vercel.app",
+   "kode": "https://github.com/Avalon2222/ketuk-pos",
+   "topik": []
+  },
+  {
+   "nama": "laris-board",
+   "judul": "Laris Board",
+   "hook": "Every order, every channel, one screen.",
+   "deskripsi": "Every order, every channel, one screen. Dashboard penjualan untuk brand online: omzet, produk terlaris, dan stok menipis. Concept project dengan data fiktif.",
+   "ringkasan": "Laris Board is a sales dashboard for a brand that sells in many places at once: Shopee, Tokopedia, TikTok Shop, WhatsApp and its own website. It answers the three questions a small business owner asks every day: how much did we sell, which products carry the business, and what is about to run out. It is a concept project by ADFA STONES. The brand, Tiga Lesung, is fictional and so is every order. The data is generated in the browser from today's date, so the dashboard always looks alive without a server or a database. Switch to English with the EN button, or open the English view directly.",
+   "stack": "React, TypeScript",
+   "live": "https://laris-board.vercel.app",
+   "kode": "https://github.com/Avalon2222/laris-board",
+   "topik": [
+    "dashboard",
+    "data-visualization",
+    "ecommerce",
+    "react",
+    "sales-dashboard",
+    "typescript",
+    "vite"
+   ]
+  },
+  {
    "nama": "nightlights-from-space",
    "judul": "Nightlights from Space",
    "hook": "Fifteen years of Indonesia after dark, seen from orbit.",
@@ -478,6 +549,17 @@
    ]
   },
   {
+   "nama": "pindai-nota",
+   "judul": "Pindai Nota",
+   "hook": "Snap the receipt. The books write themselves.",
+   "deskripsi": "Snap the receipt. The books write themselves. Pembaca nota & faktur supplier dengan AI vision: cek salah hitung, nota ganda, harga naik, plus pengingat jatuh tempo via WhatsApp.",
+   "ringkasan": "Pindai is a receipt and invoice reader demo for small businesses. Snap a supplier receipt (VAT invoice, till slip or a handwritten note) and an AI vision model reads the supplier, items, prices, total and due date. The app then re-does the math, flags duplicates and price hikes, files it in the ledger and schedules WhatsApp reminders before each bill is due. When the AI is off or busy, OCR runs in the browser instead, so the demo always works. The business (Dapur Lumbung Catering, Yogyakarta) is fictional. ENG | ID toggle in the top bar.",
+   "stack": "TypeScript",
+   "live": "https://pindai-nota.vercel.app",
+   "kode": "https://github.com/Avalon2222/pindai-nota",
+   "topik": []
+  },
+  {
    "nama": "pltr-war-index",
    "judul": "PLTR War Index",
    "hook": "Every war has a ticker.",
@@ -554,6 +636,68 @@
    ]
   },
   {
+   "nama": "sahut-review",
+   "judul": "Sahut Review",
+   "hook": "Every review answered before the owner wakes up.",
+   "deskripsi": "Every review answered before the owner wakes up. Asisten AI yang membalas ulasan Maps dengan suara pemilik dan merangkum keluhan pelanggan tiap minggu.",
+   "ringkasan": "Sahut is a Maps review reply assistant for restaurants. It reads each incoming review, tags what is praised and what is complained about, writes a reply in the owner's voice, and decides the route: clean praise publishes itself after a short countdown, complaints wait for the owner's approval, and risky reviews (food safety, billing mistakes, staff conduct, public threats) are held with a WhatsApp alert to the owner. A weekly report turns complaints into numbers and three concrete actions. AI mode runs on Groq; without a key, a rule-based quick mode writes the replies from approved restaurant facts. ENG | ID toggle in the top bar.",
+   "stack": "Next.js, TypeScript",
+   "live": "https://sahut-review.vercel.app",
+   "kode": "https://github.com/Avalon2222/sahut-review",
+   "topik": [
+    "ai",
+    "automation",
+    "groq",
+    "indonesia",
+    "nextjs",
+    "review-management",
+    "typescript",
+    "umkm"
+   ]
+  },
+  {
+   "nama": "sela-coffee",
+   "judul": "Sela Coffee",
+   "hook": "☕ A café website that actually sells.",
+   "deskripsi": "☕ A café website that actually sells. Menu interaktif, keranjang, dan pesanan rapi langsung ke WhatsApp. Concept project by ADFA STONES.",
+   "ringkasan": "A concept website for a fictional specialty coffee shop in Yogyakarta. Guests browse the menu, choose hot or iced, add to a cart and send a ready-made order to the café's WhatsApp, with pickup time, payment method and an order number. A virtual barista (the coffee-cup button) answers questions, recommends from the real menu and puts orders straight into the cart. Bilingual (Indonesian and English), fast, and built with Next.js.",
+   "stack": "TypeScript",
+   "live": "https://sela-coffee-roastery.vercel.app",
+   "kode": "https://github.com/Avalon2222/sela-coffee",
+   "topik": []
+  },
+  {
+   "nama": "sheet-autopilot",
+   "judul": "Sheet Autopilot",
+   "hook": "Orders land in Google Sheets. The rest runs itself.",
+   "deskripsi": "Orders land in Google Sheets. The rest runs itself. ⚙️ Demo otomasi UMKM: invoice, stok, tagihan, dan rekap harian yang jalan sendiri.",
+   "ringkasan": "A working automation demo for small businesses. A fictional coffee roastery logs wholesale orders in Google Sheets; the automation turns each new row into a numbered invoice, updates stock, confirms with the customer on WhatsApp and email, holds orders it cannot fulfil, warns the owner about low stock with a suggested reorder amount, chases payments politely and sends a recap every night at 21:00 WIB. Press Play the scenario for a 45-second tour, or add your own orders. The apps-script/ folder holds the same logic as a Google Apps Script template that runs inside a real sheet with no server.",
+   "stack": "TypeScript",
+   "live": "https://sheet-autopilot.vercel.app",
+   "kode": "https://github.com/Avalon2222/sheet-autopilot",
+   "topik": []
+  },
+  {
+   "nama": "sigap-wa",
+   "judul": "Sigap Wa",
+   "hook": "⚡ Shop closed, chats still answered.",
+   "deskripsi": "⚡ Shop closed, chats still answered. Asisten WhatsApp AI yang jaga toko 24 jam: cek stok, ongkir, order sampai QRIS, plus dashboard pemilik live.",
+   "ringkasan": "Sigap is a WhatsApp AI assistant demo for online shops. Customers ask about stock, colours and shipping, then order all the way to a QRIS invoice inside the chat, while the owner dashboard shows chats, orders and stock update live. The shop (Rinai Hijab, Malang) is fictional; the assistant is real. The AI only proposes actions; prices, stock, shipping and totals are always computed by the shop engine. Without an API key it runs in a rule-based quick mode. ENG | ID toggle in the top bar.",
+   "stack": "Next.js, TypeScript",
+   "live": "https://sigap-wa.vercel.app",
+   "kode": "https://github.com/Avalon2222/sigap-wa",
+   "topik": [
+    "chatbot",
+    "ecommerce",
+    "groq",
+    "indonesia",
+    "nextjs",
+    "typescript",
+    "umkm",
+    "whatsapp-bot"
+   ]
+  },
+  {
    "nama": "strait-watch",
    "judul": "Strait Watch",
    "hook": "The world's busiest chokepoint, live.",
@@ -563,6 +707,26 @@
    "live": "",
    "kode": "https://github.com/Avalon2222/strait-watch",
    "topik": []
+  },
+  {
+   "nama": "takar",
+   "judul": "Takar",
+   "hook": "Buy exactly enough. Waste nothing.",
+   "deskripsi": "Buy exactly enough. Waste nothing. Prediksi stok & belanja harian untuk kafe & warung, bahan basi ditekan sampai nyaris nol.",
+   "ringkasan": "Takar is a stock forecasting and daily ordering tool for cafés and small restaurants. Every night it forecasts how many of each dish will sell tomorrow, turns that into a shopping list per supplier (minus the stock that is still fresh), and sends it out on WhatsApp. Ingredients close to expiry are flagged with a dish idea to use them up. It is a concept project by ADFA STONES. The business, Dapur Sanggar, is fictional and so is every number. A year of sales is generated in the browser from the calendar, so the demo always plans for the real \"tomorrow\". Switch languages with the ENG | ID toggle, or open the English view directly.",
+   "stack": "React, TypeScript",
+   "live": "https://takar-stok.vercel.app",
+   "kode": "https://github.com/Avalon2222/takar",
+   "topik": [
+    "food-waste",
+    "forecasting",
+    "inventory",
+    "react",
+    "restaurant",
+    "typescript",
+    "umkm",
+    "vite"
+   ]
   },
   {
    "nama": "talk-to-the-data",
@@ -588,6 +752,57 @@
    ]
   },
   {
+   "nama": "telusur",
+   "judul": "Telusur",
+   "hook": "Every answer, traced back to the page.",
+   "deskripsi": "Every answer, traced back to the page. Asisten dokumen AI yang menjawab SOP kantor lengkap dengan pasal sumbernya.",
+   "ringkasan": "Telusur is an AI assistant for internal documents. Staff ask in plain Indonesian or English; Telusur finds the matching clauses across the clinic's SOPs and policies and answers only from what they say, with numbered citations. Click a citation and the original clause opens beside the answer, highlighted. If the documents don't cover a question, it says so and names who to ask instead of guessing. Visitors can also drop in their own PDF: it is read in the browser, never uploaded, and only the passages a question needs are sent to the model. Built with Next.js, TypeScript, BM25 search, PDF.js and Groq.",
+   "stack": "Next.js, TypeScript",
+   "live": "https://telusur-ai.vercel.app",
+   "kode": "https://github.com/Avalon2222/telusur",
+   "topik": [
+    "bm25",
+    "document-qa",
+    "groq",
+    "llm",
+    "nextjs",
+    "pdfjs",
+    "rag",
+    "typescript"
+   ]
+  },
+  {
+   "nama": "tepat-shift",
+   "judul": "Tepat Shift",
+   "hook": "Clock in with a selfie. Payroll sorts itself out.",
+   "deskripsi": "Clock in with a selfie. Payroll sorts itself out. — Absensi shift selfie + lokasi, anti titip absen & fake GPS, lembur PP 35/2021, slip gaji otomatis ke WhatsApp.",
+   "ringkasan": "Tepat is a shift attendance and payroll demo. Staff clock in from their phone with a selfie and GPS; the system checks face match, liveness, outlet radius, spoofed location, roster, and punctuality. Overtime is logged when someone clocks out late, the owner approves it on WhatsApp, and on the 25th the period closes: BPJS, income tax (PPh 21 TER), PDF payslips, and a bulk bank transfer file are ready in seconds. Everything runs in the browser with fictional data; press Play the scenario for a 40-second tour.",
+   "stack": "React, TypeScript",
+   "live": "https://tepat-shift.vercel.app",
+   "kode": "https://github.com/Avalon2222/tepat-shift",
+   "topik": [
+    "attendance",
+    "geofencing",
+    "indonesia",
+    "payroll",
+    "react",
+    "typescript",
+    "umkm",
+    "whatsapp"
+   ]
+  },
+  {
+   "nama": "tepi-kala",
+   "judul": "Tepi Kala",
+   "hook": "The barista that never clocks out.",
+   "deskripsi": "The barista that never clocks out. Asisten chat AI untuk kafe: jawab soal menu, kasih rekomendasi, terima reservasi meja dan pesanan pickup, 24 jam. Concept project.",
+   "ringkasan": "Tepi Kala is a chat assistant for a (fictional) coffee shop in Bandung. Guests ask about the menu and opening hours, get recommendations, book a table and place pickup orders in plain Indonesian or English. The owner gets every reservation and order as a tidy, complete ticket. A language model writes the replies, but it never decides the facts: table availability, reservation tickets and order totals always come from the cafe's own tools. When the model is unavailable, a keyword-based quick-answer mode takes over with the same tools, so the chat never goes dark. Built with Next.js, TypeScript and Groq.",
+   "stack": "TypeScript",
+   "live": "https://tepi-kala.vercel.app",
+   "kode": "https://github.com/Avalon2222/tepi-kala",
+   "topik": []
+  },
+  {
    "nama": "the-air-we-breathe",
    "judul": "The Air We Breathe",
    "hook": "Every breath is a data point.",
@@ -611,6 +826,48 @@
     "python",
     "scikit-learn",
     "streamlit"
+   ]
+  },
+  {
+   "nama": "tilik-transfer",
+   "judul": "Tilik Transfer",
+   "hook": "Screenshots lie. Mutations don't.",
+   "deskripsi": "Screenshots lie. Mutations don't. Detektor bukti transfer palsu untuk UMKM: cocokkan ke mutasi, rekening tujuan, nomor referensi, dan jejak edit dalam hitungan detik.",
+   "ringkasan": "Tilik is a concept demo of a fake-transfer-proof detector for small Indonesian shops. The owner gets a customer's payment screenshot; Tilik reads it (AI vision or in-browser OCR), runs 11 checks (account mutations, recipient account, transfer status, amount vs bill, weekday and time, reference check digit, reused picture, error level analysis, file metadata, sender name) and gives a verdict with a polite WhatsApp reply ready to send. The rule it never breaks: the screenshot is only a hint, the money in the account mutations is the proof. All banks, people and numbers are fictional. UI in Indonesian and English (?lang=en).",
+   "stack": "Next.js, TypeScript",
+   "live": "https://tilik-transfer.vercel.app",
+   "kode": "https://github.com/Avalon2222/tilik-transfer",
+   "topik": [
+    "fraud-detection",
+    "image-forensics",
+    "indonesia",
+    "nextjs",
+    "ocr",
+    "tesseract",
+    "typescript",
+    "umkm"
+   ]
+  },
+  {
+   "nama": "tutur-order",
+   "judul": "Tutur Order",
+   "hook": "🎙️ Voice note in, clean order out.",
+   "deskripsi": "🎙️ Voice note in, clean order out. Voice note WhatsApp pelanggan jadi order rapi dalam hitungan detik: transkrip, harga, alamat, jam antar. Whisper + LLM di Groq, tetap jalan tanpa key.",
+   "ringkasan": "Tutur turns WhatsApp voice notes into structured grocery orders. Whisper (on Groq) writes a word-timed transcript, a language model reads it into strict JSON (items, amounts, mid-sentence corrections, notes, address, delivery time, payment), and the shop's own code prices everything from its price list. It understands Indonesian, casual Javanese and English. With no API key it still works end to end: a rule-based parser reads the same transcript, and visitors can record through the browser's own speech recognition or simply type.",
+   "stack": "Next.js, TypeScript",
+   "live": "https://tutur-order.vercel.app",
+   "kode": "https://github.com/Avalon2222/tutur-order",
+   "topik": [
+    "groq",
+    "nextjs",
+    "order-automation",
+    "speech-to-text",
+    "structured-output",
+    "typescript",
+    "umkm",
+    "voice-note",
+    "whatsapp",
+    "whisper"
    ]
   },
   {
