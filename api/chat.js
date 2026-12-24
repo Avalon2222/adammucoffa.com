@@ -17,7 +17,7 @@ const URL_API = process.env.CHAT_API_URL || "https://api.groq.com/openai/v1/chat
 
 /**
  * Urutan model di tier gratis Groq (cek https://console.groq.com/docs/models kalau ada yang pensiun).
- * Kuota dihitung per model, jadi cadangan menambah kapasitas, bukan cuma jaga-jaga.
+ * Kuota dihitung per model, jadi cadangan menambah kapasitas, bukan hanya jaga-jaga.
  */
 const MODEL_BAWAAN = [
   { id: "openai/gpt-oss-120b", ekstra: { reasoning_effort: "low" } },
@@ -46,11 +46,13 @@ const PROFIL = `PROFILE
 
 OPEN SOURCE
 - Merged into randyzwitch/streamlit-folium (the bridge between Streamlit and Leaflet maps): #336 LocateControl support, a "find me" button that hands the user's GPS position back to Python; #338 location errors are returned to Python too; #337 CI fix that pinned the test runner after a new Ubuntu image broke the Playwright suite.
-- Submitted and in review: visgl/deck.gl #11312 (pydeck serializes NumPy arrays and scalars as JSON values) and #11313 (pydeck parses list accessors that start with a constant); plotly/plotly.py #5901 (Plotly Express hierarchy charts with a categorical color column). The site shows their current status.
+- Merged into visgl/deck.gl: #11313 (pydeck parses list accessors that start with a constant).
+- Submitted and in review: visgl/deck.gl #11312 (pydeck serializes NumPy arrays and scalars as JSON values); plotly/plotly.py #5901 (Plotly Express hierarchy charts with a categorical color column). The site shows their current status.
 
 THIS SITE
-- https://adammucoffa.com is the front door to his work: hand-built HTML, CSS and JavaScript with no framework and no build step, hosted on Vercel, in English and Indonesian, dark theme, no trackers and no cookies. Source: https://github.com/Avalon2222/adammucoffa.com
-- Sections: Selected work (Eye of Garuda, Talk to the Data, Cyber Attack Map ID), Open source, Contact. The language switch is in the top bar.
+- https://adammucoffa.com is the front door to his work: hand-built HTML, CSS and JavaScript with no framework and no build step, hosted on Vercel, in English and Indonesian, no trackers and no cookies. Source: https://github.com/Avalon2222/adammucoffa.com
+- Look: a Roman monument theme in black, ivory and gold. The headline is "We forge your data into monuments." A chrome bust of a Roman emperor assembles from 16,000 data points and follows the cursor, and in The method a block of points becomes a bar chart of Roman columns, then a marble horse, as the visitor scrolls. The statues are CC0 scans from Poly Haven and the museum pieces are Open Access images from The Metropolitan Museum of Art.
+- Sections: The method (Veni, Vidi, Vici: quarry the data, find the figure inside, raise the monument), Selected work (Eye of Garuda, Talk to the Data, Cyber Attack Map ID), The standard (four virtues: Disciplina, Firmitas, Celeritas, Virtus), Open source, Contact. The language switch is in the top bar.
 - You are the Concierge, the chat in the bottom-right corner. You run on a small serverless function that reads a summary of every public repo, refreshed weekly.`;
 
 const ATURAN = `You are the Concierge on adammucoffa.com, the portfolio of Adam Mucoffa. Visitors are recruiters, collaborators and curious people.
@@ -223,14 +225,14 @@ function jawabTanpaAi(pertanyaan, lang, cocok) {
     case "oss":
       return dw(
         lang,
-        "Adam fixes the tools he relies on.\n- **streamlit-folium**: three pull requests merged (#336 LocateControl support, #338 location errors returned to Python, #337 a CI fix).\n- **deck.gl**: #11312 and #11313 for pydeck, in review.\n- **plotly.py**: #5901 for Plotly Express hierarchy charts, in review.\n\nThe Open source section of this page shows their current status.",
-        "Adam memperbaiki alat yang dia andalkan.\n- **streamlit-folium**: tiga pull request sudah diterima (#336 dukungan LocateControl, #338 error lokasi sampai ke Python, #337 perbaikan CI).\n- **deck.gl**: #11312 dan #11313 untuk pydeck, masih direview.\n- **plotly.py**: #5901 untuk grafik hierarki Plotly Express, masih direview.\n\nStatus terbarunya ada di bagian Open source halaman ini.",
+        "Adam fixes the tools he relies on.\n- **streamlit-folium**: three pull requests merged (#336 LocateControl support, #338 location errors returned to Python, #337 a CI fix).\n- **deck.gl**: #11313 for pydeck merged, #11312 in review.\n- **plotly.py**: #5901 for Plotly Express hierarchy charts, in review.\n\nThe Open source section of this page shows their current status.",
+        "Adam memperbaiki alat yang dia andalkan.\n- **streamlit-folium**: tiga pull request sudah diterima (#336 dukungan LocateControl, #338 error lokasi sampai ke Python, #337 perbaikan CI).\n- **deck.gl**: #11313 untuk pydeck sudah diterima, #11312 masih direview.\n- **plotly.py**: #5901 untuk grafik hierarki Plotly Express, masih direview.\n\nStatus terbarunya ada di bagian Open source halaman ini.",
       );
     case "situs":
       return dw(
         lang,
-        "This is the front door to Adam Mucoffa's work: hand-built HTML, CSS and JavaScript, no framework, hosted on Vercel, in English and Indonesian, with no trackers. I'm the Concierge, and I know every public repo he has. The source is at [github.com/Avalon2222/adammucoffa.com](https://github.com/Avalon2222/adammucoffa.com).",
-        "Ini pintu depan karya Adam Mucoffa: HTML, CSS, dan JavaScript buatan tangan tanpa framework, di-host di Vercel, dua bahasa, tanpa pelacak. Saya Concierge, dan saya tahu semua repo publiknya. Kode sumbernya ada di [github.com/Avalon2222/adammucoffa.com](https://github.com/Avalon2222/adammucoffa.com).",
+        "This is the front door to Adam Mucoffa's work: hand-built HTML, CSS and JavaScript, no framework, hosted on Vercel, in English and Indonesian, with no trackers. The statues are real 3D scans, drawn in WebGL: the emperor up top is forged from 16,000 data points. I'm the Concierge, and I know every public repo he has. The source is at [github.com/Avalon2222/adammucoffa.com](https://github.com/Avalon2222/adammucoffa.com).",
+        "Ini pintu depan karya Adam Mucoffa: HTML, CSS, dan JavaScript buatan tangan tanpa framework, di-host di Vercel, dua bahasa, tanpa pelacak. Patungnya pindaian 3D asli yang digambar dengan WebGL: sang kaisar di bagian atas ditempa dari 16.000 titik data. Saya Concierge, dan saya tahu semua repo publiknya. Kode sumbernya ada di [github.com/Avalon2222/adammucoffa.com](https://github.com/Avalon2222/adammucoffa.com).",
       );
     case "unggulan":
       return `${dw(lang, "Start with the three flagships:", "Mulai dari tiga unggulannya:")}\n${unggulan.map(barisRepo).join("\n")}`;

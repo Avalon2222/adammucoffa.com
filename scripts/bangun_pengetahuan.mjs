@@ -4,7 +4,7 @@
  *   node scripts/bangun_pengetahuan.mjs
  *
  * Sumbernya GitHub API (daftar repo) dan README tiap repo. Dari README diambil bagian "In English" dan
- * baris "Built with"; kalimat pancingan (hook) diambil dari deskripsi repo. GITHUB_TOKEN opsional, cuma
+ * baris "Built with"; kalimat pancingan (hook) diambil dari deskripsi repo. GITHUB_TOKEN opsional, hanya
  * supaya jatah API lebih longgar. Dijalankan otomatis tiap minggu oleh .github/workflows/pengetahuan.yml.
  */
 
@@ -153,7 +153,7 @@ for (const r of semua.filter((r) => !r.private && !r.fork && !r.archived && !LEW
   console.log(`${r.name.padEnd(28)} ringkasan ${String(repo.at(-1).ringkasan.length).padStart(4)} huruf  ${r.homepage || "-"}`);
 }
 
-if (repo.length < 5) throw new Error(`Cuma ${repo.length} repo terbaca, berkas lama dipertahankan.`);
+if (repo.length < 5) throw new Error(`Hanya ${repo.length} repo terbaca, berkas lama dipertahankan.`);
 
 await writeFile(KELUAR, JSON.stringify({ pemilik: PEMILIK, jumlah: repo.length, repo }, null, 1) + "\n");
 console.log(`\n${repo.length} repo ditulis ke ${path.relative(process.cwd(), KELUAR)}`);
