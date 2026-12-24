@@ -1,6 +1,7 @@
 /*
  * Dua bahasa (EN/ID), kartu pemilih bahasa di kunjungan pertama, efek muncul saat digulir,
- * dan status PR open source yang dicek langsung ke GitHub. Jendela obrolan ada di chat.js.
+ * dan status PR open source yang dicek langsung ke GitHub. Jendela obrolan ada di chat.js,
+ * patung WebGL ada di patung.js.
  *
  * Teks English ada di index.html (itu juga yang dibaca mesin pencari). Teks Indonesia ada di kamus ID
  * di bawah, dengan kunci yang sama seperti atribut data-i18n. Bawaannya English; pilihan pengunjung
@@ -13,7 +14,7 @@
   var KUNCI_SUDAH_LIHAT = "am.langSeen";
   var KUNCI_PR = "am.pr";
   var JEDA_KARTU_MS = 900;
-  /* jatah GitHub API tanpa login cuma 60 permintaan per jam per IP, jadi hasilnya disimpan dulu */
+  /* jatah GitHub API tanpa login hanya 60 permintaan per jam per IP, jadi hasilnya disimpan dulu */
   var UMUR_STATUS_PR_MS = 6 * 60 * 60 * 1000;
 
   var doc = document;
@@ -21,18 +22,36 @@
 
   var ID = {
     skip: "Langsung ke karya",
+    nav_method: "Metode",
     nav_work: "Karya",
     nav_oss: "Open source",
     nav_contact: "Kontak",
     hero_eyebrow: "Data · Peta · Software",
-    hero_title: "Saya membuat data publik <em>mustahil diabaikan.</em>",
-    hero_lead: "Latar belakang saya Ilmu Komputer dan Teknik Komputer. Saya mengambil angka-angka yang jarang dibaca orang, lalu mengubahnya jadi peta, dashboard, dan alat yang benar-benar dibuka lebih dari sekali.",
+    hero_title: "Kami memahat data Anda <em>menjadi monumen.</em>",
+    hero_lead: "Data publik itu batu mentah: berat, jarang dibaca, dan ada di mana-mana. Adam Mucoffa memahatnya menjadi peta, dashboard, dan alat yang benar-benar dibuka lebih dari sekali. Berlatar Ilmu Komputer dan Teknik Komputer.",
     hero_cta: "Lihat karyanya",
+    hero_fig: "Seorang kaisar Romawi, ditempa dari 16.000 titik data.",
+    hero_hint: "Gerakkan kursor. Ia mengikuti.",
     fact_projects: "proyek rilis, semuanya live",
     fact_patches: "patch diterima di upstream",
     fact_lang: "enak dibaca di dua bahasa",
+    mq_1: "Peta",
+    mq_2: "Dashboard",
+    mq_3: "Pipeline data",
+    mq_4: "Geospasial",
+    mq_5: "Asisten AI",
+    mq_6: "Open source",
+    method_label: "Metode",
+    method_sub: "Setiap proyek menempuh kampanye yang sama: dari bongkahan angka mentah menjadi sesuatu yang berdiri sendiri.",
+    method_hint: "Terus gulir",
+    m1_title: "Tambang bongkahannya.",
+    m1_desc: "Angka mentah diambil dari mana pun ia tersimpan: portal pemerintah, data satelit, API terbuka. Dibersihkan, diperiksa, lalu disusun menjadi satu bongkahan padat.",
+    m2_title: "Temukan sosok di dalamnya.",
+    m2_desc: "Analisis mengikis yang tidak perlu sampai polanya berdiri sendiri. Pilar-pilarnya naik, dan angkanya akhirnya berbicara.",
+    m3_title: "Dirikan monumennya.",
+    m3_desc: "Hasilnya dirilis sebagai peta, dashboard, atau alat. Cepat, terbuka, dan dibuat agar orang kembali membukanya.",
     work_label: "Karya pilihan",
-    work_title: "Tiga proyek yang layak diklik.",
+    work_title: "Tiga penaklukan yang layak diklik.",
     work_sub: "Dari dua puluhan. Semuanya live, jadi silakan diutak-atik.",
     p1_kicker: "Geospasial · Pertahanan",
     p1_hook: "Nusantara tidak pernah tidur. Begitu juga sang mata.",
@@ -46,9 +65,22 @@
     btn_live: "Demo live",
     btn_code: "Kode",
     work_more: "Dua puluhan proyek lainnya ada di GitHub",
+    std_label: "Standar",
+    std_title: "Empat kebajikan, terpahat di setiap proyek.",
+    std_sub: "Para pembangun Romawi punya satu kata untuk masing-masing. Keempatnya masih berlaku untuk software.",
+    std_hint: "Geser untuk yang lain",
+    v1_title: "Angka yang jujur.",
+    v1_desc: "Tanpa angka karangan dan tanpa grafik yang memoles. Kalau datanya tidak bisa menjawab, proyeknya mengatakannya.",
+    v2_title: "Dibangun untuk bertahan.",
+    v2_desc: "Tes, CI, dan cadangan menjaga tiap proyek tetap berdiri lama setelah hari rilis.",
+    v3_title: "Cepat tiba di medan.",
+    v3_desc: "Dua puluh lima proyek sudah live. Pipeline-nya memperbarui diri sesuai jadwal, tanpa ada yang menekan tombol.",
+    v4_title: "Berani di tempat yang tepat.",
+    v4_desc: "Cukup sinematik untuk membuat orang menoleh, cukup teliti untuk tetap akurat.",
+    tr_arti: "Perbuatan, bukan kata-kata.",
     oss_label: "Open source",
-    oss_title: "Sebagian kode saya kini hidup di library orang lain.",
-    oss_sub: "Kalau alat yang saya andalkan bermasalah, saya perbaiki di sumbernya. Semua pemakainya ikut kebagian.",
+    oss_title: "Kode yang kini berdiri di library orang lain.",
+    oss_sub: "Kalau alat yang diandalkan bermasalah, perbaikannya masuk di sumbernya. Semua pemakainya ikut kebagian.",
     pr_336: "Dukungan LocateControl: tombol \"temukan saya\" yang mengirim posisi GPS pengguna kembali ke Python.",
     pr_338: "Error lokasi ikut sampai ke Python, jadi aplikasi bisa bereaksi saat GPS ditolak.",
     pr_337: "Penyelamatan CI: runner tes dikunci setelah image Ubuntu baru menjatuhkan rangkaian tes Playwright.",
@@ -58,12 +90,14 @@
     contact_label: "Kontak",
     contact_title: "Punya data yang belum dibaca siapa-siapa?",
     contact_sub: "Data center, energi, pasar, peta. Atau sesuatu yang perlu dibangun. Mari kita kerjakan.",
+    contact_cap: "Tidak terkesan dengan data yang tidak dibaca.",
     c_email: "Email",
     c_cv: "Curriculum vitae",
     c_cv_value: "Tersedia atas permintaan",
     foot_note: "Dibuat manual. Tanpa pelacak, tanpa cookie.",
     foot_source: "Kode sumber",
     foot_top: "Kembali ke atas",
+    foot_credit: 'Pindaian patung dari <a href="https://polyhaven.com" target="_blank" rel="noopener">Poly Haven</a> (CC0). Koleksi museum dari <a href="https://www.metmuseum.org/art/collection" target="_blank" rel="noopener">The Metropolitan Museum of Art</a>, Open Access.',
     pick_title: "Pilih bahasa",
     pick_hint: "Bisa diganti kapan saja dari bar atas.",
     close: "Tutup",
@@ -82,8 +116,8 @@
   var META = {
     en: null,
     id: {
-      title: "Adam Mucoffa · Data publik, dibuat mustahil diabaikan",
-      description: "Adam Mucoffa membangun peta, dashboard, dan alat dari data publik. Tiga proyek unggulan, kontribusi open source, dan cara menghubunginya."
+      title: "Adam Mucoffa · Kami memahat data Anda menjadi monumen",
+      description: "Adam Mucoffa mengubah data publik menjadi peta, dashboard, dan alat. Tiga proyek unggulan, kontribusi open source, dan cara menghubunginya."
     }
   };
 
@@ -91,7 +125,7 @@
     try {
       localStorage.setItem(kunci, nilai);
     } catch (e) {
-      /* penyimpanan diblokir: pilihan cuma berlaku di halaman ini */
+      /* penyimpanan diblokir: pilihan hanya berlaku di halaman ini */
     }
   }
 
@@ -275,7 +309,7 @@
           pakaiStatus(baris, status);
         })
         .catch(function () {
-          /* GitHub gak terjangkau atau kena batas: status di HTML tetap dipakai */
+          /* GitHub tidak terjangkau atau kena batas: status di HTML tetap dipakai */
         });
     });
   }
@@ -365,6 +399,56 @@
     hitung();
   }
 
+  /* ---------- garis kemajuan di bar atas dan lukisan yang bergeser selagi digulir ---------- */
+  function pasangGulir() {
+    var garis = doc.querySelector("[data-gulir]");
+    var bingkai = doc.querySelector("[data-geser]");
+    var lukisan = bingkai && bingkai.querySelector("img");
+    var antre = false;
+
+    function hitung() {
+      antre = false;
+      var tinggi = window.innerHeight;
+      var maks = doc.documentElement.scrollHeight - tinggi;
+      if (garis) garis.style.setProperty("--gulir", maks > 0 ? Math.min(1, window.scrollY / maks).toFixed(4) : "0");
+      if (!lukisan || !gerakHalus) return;
+      var kotak = bingkai.getBoundingClientRect();
+      if (kotak.bottom < -40 || kotak.top > tinggi + 40) return;
+      /* 0 saat pita baru muncul dari bawah, 1 saat ia hilang di atas: arak-arakannya lewat dari kiri ke kanan */
+      var maju = Math.min(1, Math.max(0, (tinggi - kotak.top) / (tinggi + kotak.height)));
+      var lebih = Math.max(0, lukisan.offsetWidth - kotak.width);
+      lukisan.style.setProperty("--geser", (-lebih * maju).toFixed(1) + "px");
+    }
+
+    window.addEventListener(
+      "scroll",
+      function () {
+        if (!antre) {
+          antre = true;
+          requestAnimationFrame(hitung);
+        }
+      },
+      { passive: true }
+    );
+    window.addEventListener("resize", hitung);
+    if (lukisan && !lukisan.complete) lukisan.addEventListener("load", hitung);
+    hitung();
+  }
+
+  /* ---------- petunjuk "geser" di deretan kartu hilang begitu kartunya digeser ---------- */
+  function pasangGeser() {
+    var deret = doc.querySelector(".kebajikan");
+    var petunjuk = doc.querySelector(".geser-petunjuk");
+    if (!deret || !petunjuk) return;
+    deret.addEventListener(
+      "scroll",
+      function () {
+        if (deret.scrollLeft > 24) petunjuk.classList.add("hilang");
+      },
+      { passive: true }
+    );
+  }
+
   function mulai() {
     var tutupKartu = pasangKartu();
     terapkan(lang);
@@ -381,6 +465,8 @@
     pasangMuncul();
     pasangKeAtas();
     pasangMenuAktif();
+    pasangGulir();
+    pasangGeser();
     hitungDiterima();
     cekStatusPr();
   }
