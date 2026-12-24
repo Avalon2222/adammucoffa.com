@@ -1,6 +1,6 @@
 # adammucoffa.com
 
-> **The front door.** Three flagship builds, a trail of upstream patches, and one way to reach me.
+> **The front door.** Raw data goes in as stone and comes out as monuments: three flagship builds, a trail of upstream patches, and one way to reach me.
 
 **Live:** https://adammucoffa.com
 
@@ -10,30 +10,38 @@
 
 ## What's on it
 
+- **The hero.** A chrome bust of a Roman emperor that assembles from 16,000 data points, gets forged from the pedestal up, and then turns its head to follow the cursor.
+- **The method.** Veni, vidi, vici as a scroll scene: a block of raw points becomes a bar chart made of Roman columns, then a marble horse.
 - **Selected work.** [Eye of Garuda](https://eye-of-garuda.vercel.app), [Talk to the Data](https://talk-to-the-data.streamlit.app), and [Cyber Attack Map ID](https://cyber-attack-map-id.vercel.app), each with a live demo and its source.
-- **Open source.** Patches merged into [streamlit-folium](https://github.com/randyzwitch/streamlit-folium), plus the ones still in review at [deck.gl](https://github.com/visgl/deck.gl) and [plotly.py](https://github.com/plotly/plotly.py). The page asks GitHub for the current status, so a pull request flips to "Merged" on its own.
+- **The standard.** Four virtues every build is held to, each paired with a piece of Greek or Roman sculpture.
+- **Open source.** Patches merged into [streamlit-folium](https://github.com/randyzwitch/streamlit-folium) and [deck.gl](https://github.com/visgl/deck.gl), plus the ones still in review at deck.gl and [plotly.py](https://github.com/plotly/plotly.py). The page asks GitHub for the current status, so a pull request flips to "Merged" on its own.
 - **Contact.** Email, GitHub, and a CV on request.
 - **The Concierge.** A chat in the bottom-right corner that knows every public repo on the account. Ask it about a project, the open source work, or anything else; it answers in English or Indonesian.
 
 ## How it's built
 
-No framework, no dependencies, and no build step: one HTML file, one stylesheet, two small scripts, and one serverless function for the chat. It loads fast because there is almost nothing to load.
+No framework, no dependencies, and no build step: one HTML file, one stylesheet, three scripts, and one serverless function for the chat.
 
 - **Two languages.** English by default, Bahasa Indonesia one tap away. A small card offers the choice on the first visit and closes itself; the answer is remembered, and `?lang=id` always wins.
-- **Calm dark theme.** Instrument Serif for headlines, Inter for reading, JetBrains Mono for labels. All fonts are self-hosted.
+- **Roman monument theme.** Black, ivory, and gold. Instrument Serif for headlines, Cinzel for inscriptions, Inter for reading, JetBrains Mono for labels. All fonts are self-hosted.
+- **Statues without a 3D library.** `assets/js/patung.js` is a small WebGL engine written for this page. It draws each scanned statue twice, as a point cloud and as a solid surface, and sweeps between the two. Chrome comes from a studio reflection map, marble from three lights and the scan's own normal map.
+- **Graceful fallbacks.** Without WebGL or JavaScript, or with reduced motion turned on, the statues become still images and the scroll scene becomes a plain three-step list.
 - **Private by default.** No trackers, no cookies, no third-party scripts. A strict Content Security Policy is set in `vercel.json`.
-- **Responsive.** Checked at 360, 390, 412, and 1440 px, with reduced-motion respected.
+- **Responsive.** Checked at 360, 390, 412, 768, 1024, 1440, and 1920 px.
 
 ```
 index.html                     the page (English text lives here)
 assets/css/style.css           the theme
 assets/js/main.js              language switch, first-visit card, scroll reveal, live PR status
+assets/js/patung.js            the WebGL statues: hero bust and the method scroll scene
 assets/js/chat.js              the Concierge window
 api/chat.js                    the Concierge's brain (Vercel function)
 api/_pengetahuan.json          what it knows: a summary of every public repo
 scripts/bangun_pengetahuan.mjs rebuilds that summary from GitHub
+scripts/bangun_patung.py       turns a scanned glTF model into the compact files in assets/sculpt/
 tests/uji_chat.js              tests for the chat function, no network needed
-assets/img/                    project screenshots (WebP, two sizes)
+assets/sculpt/                 statue geometry, point samples, and textures
+assets/img/                    project screenshots, museum pieces, fallback images
 assets/fonts/                  self-hosted woff2
 vercel.json                    headers and caching
 ```
@@ -69,7 +77,26 @@ node tests/uji_chat.js   # tests for the chat function
 - **Text:** English in `index.html`, Indonesian in the `ID` dictionary at the top of `assets/js/main.js`. Keys match the `data-i18n` attributes.
 - **CV:** drop the file at `/cv.pdf`, then point the CV card's `href` to it.
 - **Projects:** each one is an `<article class="project">` block; screenshots are 16:10.
+- **Statues:** download a model as glTF with its 2k textures, then run `python3 scripts/bangun_patung.py <source folder> assets/sculpt` (needs NumPy and Pillow). The script header lists the files it expects.
+
+## Art credits
+
+Everything on the page is either CC0 or in the public domain.
+
+- **3D scans:** [Marble Bust 01](https://polyhaven.com/a/marble_bust_01) and [Horse Statue 01](https://polyhaven.com/a/horse_statue_01) by Rico Cilliers, and the studio reflections from [Ferndale Studio 07](https://polyhaven.com/a/ferndale_studio_07) by Dimitrios Savva and Greg Zaal, all from Poly Haven (CC0).
+- **Museum pieces:** photographs from The Metropolitan Museum of Art's [Open Access](https://www.metmuseum.org/hubs/open-access) collection, regraded to black and white and cut out for this page.
+
+| Piece | Date | Accession no. |
+|---|---|---|
+| Bronze helmet of Corinthian type | late 6th century BCE | 1992.180.2 |
+| Bronze cuirass (body armor) | 4th century BCE | 1992.180.3a, b |
+| Marble relief of a horseman | 1st century BCE | 07.286.111 |
+| Marble statue of a lion | ca. 400–390 BCE | 09.221.3 |
+| Marble portrait of the co-emperor Lucius Verus | 161–169 CE | 13.227.1 |
+| Marble portrait of the emperor Caracalla | 212–217 CE | 40.11.1a |
+| Marble portrait bust of the emperor Gaius, known as Caligula | 37–41 CE | 14.37 |
+| Carle Vernet, *The Triumph of Aemilius Paulus* | 1789 | 06.144 |
 
 ## License
 
-Code is [MIT](LICENSE). Fonts are under the SIL Open Font License.
+Code is [MIT](LICENSE). Fonts are under the SIL Open Font License. The statue scans are CC0 and the museum images are public domain.

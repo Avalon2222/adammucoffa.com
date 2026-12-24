@@ -19,5 +19,6 @@ jobs:
           node --check api/chat.js
           node --check assets/js/main.js
           node --check assets/js/chat.js
+          node --check assets/js/patung.js
       - name: Tes asisten
         run: node tests/uji_chat.js
