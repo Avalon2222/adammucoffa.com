@@ -1,13 +1,13 @@
 {
  "pemilik": "Avalon2222",
- "jumlah": 44,
+ "jumlah": 55,
  "repo": [
   {
    "nama": "adammucoffa.com",
    "judul": "adammucoffa.com",
    "hook": "The front door.",
    "deskripsi": "The front door. Three flagship builds, a trail of upstream patches, and one way to reach me. Bilingual, hand-built, no trackers.",
-   "ringkasan": "The front door. Three flagship builds, a trail of upstream patches, and one way to reach me.",
+   "ringkasan": "The front door. Raw data goes in as stone and comes out as monuments: three flagship builds, a trail of upstream patches, and one way to reach me.",
    "stack": "JavaScript, Vercel",
    "live": "https://adammucoffa.com",
    "kode": "https://github.com/Avalon2222/adammucoffa.com",
@@ -22,13 +22,97 @@
    ]
   },
   {
+   "nama": "adfa-cafe",
+   "judul": "Adfa Cafe",
+   "hook": "☕ Brewed slowly, served quickly.",
+   "deskripsi": "☕ Brewed slowly, served quickly. Situs kafe dengan film scroll, pesan dari meja, reservasi denah, kasir, layar dapur, dashboard pemilik, dan asisten Bara. Concept project.",
+   "ringkasan": "",
+   "stack": "Next.js, TypeScript",
+   "live": "https://cafe.adfastones.com",
+   "kode": "https://github.com/Avalon2222/adfa-cafe",
+   "topik": [
+    "cafe",
+    "chatbot",
+    "coffee-shop",
+    "dashboard",
+    "indonesia",
+    "kitchen-display",
+    "nextjs",
+    "pos",
+    "typescript",
+    "umkm"
+   ]
+  },
+  {
+   "nama": "adfa-kos",
+   "judul": "Adfa Kos",
+   "hook": "Scroll, and the doors open.",
+   "deskripsi": "Scroll, and the doors open. Website kos pribadi ADFA Kos: tur sehari dari gerbang, taman dalam, sampai ke dalam tiga tipe kamar, lengkap dengan denah, kalkulator sewa, dan asisten chat.",
+   "ringkasan": "A concept website for a single boutique boarding house (a kos), not a listings marketplace. \"ADFA Kos\" is a made-up name, and every address, price and availability figure is sample data; the page says so itself. The opening is a scroll-driven walkthrough rendered in the browser. You start in front of the building in the morning, the main door swings open and the camera walks through it into a glass-roofed indoor garden with a sunken lounge. From there it enters the largest room through the middle door, steps back out to find the garden at sunset, goes into the second room, comes out at night, visits the third, and finally backs out of the main door to the lit facade. A clock in the corner runs from 06:30 to 22:30 as you scroll. There is no video and no 3D model. Each stage is one still image mapped onto a simple box room, and a doorway is a hole in the far wall through which the next image is drawn in correct perspective, so the room is already visible before the camera crosses the threshold. The whole walkthrough weighs about 4 MB on desktop.",
+   "stack": "Next.js, TypeScript",
+   "live": "https://adfa-kos.vercel.app",
+   "kode": "https://github.com/Avalon2222/adfa-kos",
+   "topik": [
+    "boarding-house",
+    "chatbot",
+    "indonesia",
+    "kos-kosan",
+    "nextjs",
+    "scroll-animation",
+    "typescript",
+    "webgl"
+   ]
+  },
+  {
+   "nama": "adfa-saos",
+   "judul": "Adfa Saos",
+   "hook": "From a tomato field in Lembang to a dinner table in Jeddah, in one scroll.",
+   "deskripsi": "From a tomato field in Lembang to a dinner table in Jeddah, in one scroll. Situs konsep pabrik saus: perjalanan satu botol lewat foto realistis yang bergerak saat di-scroll, 20 produk, stok harian, kalkulator muatan kontainer, lacak batch, dan asisten tanya jawab.",
+   "ringkasan": "",
+   "stack": "Next.js, TypeScript",
+   "live": "https://adfa-saos.vercel.app",
+   "kode": "https://github.com/Avalon2222/adfa-saos",
+   "topik": [
+    "chatbot",
+    "landing-page",
+    "nextjs",
+    "parallax",
+    "scroll-animation",
+    "scrollytelling",
+    "typescript",
+    "webgl"
+   ]
+  },
+  {
+   "nama": "arka-motor-gallery",
+   "judul": "Arka Motor Gallery",
+   "hook": "A glass pavilion, nine machines, one day of light.",
+   "deskripsi": "A glass pavilion, nine machines, one day of light. Showroom mobil mewah yang dijelajahi dengan scroll: tiga hall, mobil yang bisa diputar dan dicat ulang langsung di layar, banding, simulasi, dan booking kunjungan. Next.js + WebGL.",
+   "ringkasan": "Arka Motor Gallery is a concept website for a fictional luxury car showroom in South Jakarta. The page is a scroll-driven film: you enter a glass atrium at 9 am, walk through three halls (Sport, Terrain, Family) as the daylight moves from morning to dusk, and stop in front of nine cars. Every car can be repainted live in six colours with a sweep of light across the body. Click a car, in the film or in the catalogue, and it opens full screen in the studio: drag to turn it around, repaint it at any angle, and read its spec sheet without leaving the car. The colour you pick follows you into the catalogue, the comparison table and the booking ticket. A concierge in the corner answers questions about price, paint, instalments and which car fits, straight from the gallery's own data, and can open the studio or fill in the finance simulator for you. Questions the data cannot answer go to an AI service that reads nothing but the gallery's own fact sheet. It is a static Next.js site with no backend of its own.",
+   "stack": "Next.js, React, TypeScript",
+   "live": "https://arka.adfastones.com",
+   "kode": "https://github.com/Avalon2222/arka-motor-gallery",
+   "topik": [
+    "car-showroom",
+    "concept-design",
+    "indonesia",
+    "landing-page",
+    "luxury",
+    "nextjs",
+    "react",
+    "scrollytelling",
+    "typescript",
+    "webgl"
+   ]
+  },
+  {
    "nama": "arsenal-core",
    "judul": "Arsenal Core",
    "hook": "Arsenal Core: digital studio for small businesses.",
    "deskripsi": "Arsenal Core: digital studio for small businesses. Websites, AI chatbots, dashboards and automation.",
-   "ringkasan": "Accelerating Digital Frontiers & Advancement The website of ADFA STONES, a two-person digital studio that builds websites, AI chatbots, data dashboards and workflow automations for small businesses, and looks after them every month. Dark navy, gold accents, serif headlines. Fast, private (no trackers, no cookies) and written so that every price is on the page.",
+   "ringkasan": "",
    "stack": "TypeScript",
-   "live": "https://arsenal-core-five.vercel.app",
+   "live": "https://adfastones.com",
    "kode": "https://github.com/Avalon2222/arsenal-core",
    "topik": []
   },
@@ -37,8 +121,8 @@
    "judul": "Blackout Watch",
    "hook": "Someone pulled the plug.",
    "deskripsi": "Someone pulled the plug. Peta & linimasa pemutusan internet dunia 2016-2025: siapa yang mematikan, saat demo atau perang apa, dan apa dalihnya. Plus deteksi live IODA. Python · Plotly · Streamlit",
-   "ringkasan": "Someone pulled the plug. A tracker of deliberate internet shutdowns worldwide, 2016–2025: 1,888 documented shutdowns in 97 countries, who ordered them, how long they lasted, what was really happening on the ground, and what the official excuse was. Plus live outage detection for Indonesia and the world. • Map shutdowns and \"dark days\" per country, and trend them by trigger: protests, conflict, elections, exams. • Compare the real trigger with the government's stated reason in a Sankey diagram. • Zoom into Indonesia: Papua 2019, the 2019 post-election restrictions, the 2025 TikTok Live block, and live IODA connectivity signals. • Cross-check shutdowns against armed-conflict deaths from UCDP.",
-   "stack": "Python, pandas, Plotly, Streamlit",
+   "ringkasan": "",
+   "stack": "pandas, Plotly, Python, Streamlit",
    "live": "https://blackout-watch.streamlit.app",
    "kode": "https://github.com/Avalon2222/blackout-watch",
    "topik": [
@@ -112,8 +196,8 @@
    "judul": "Burning Archipelago",
    "hook": "First the smoke, then the silence.",
    "deskripsi": "First the smoke, then the silence. Live NASA FIRMS fire hotspots over two decades of Global Forest Watch tree cover loss, province by province across Indonesia.",
-   "ringkasan": "First the smoke, then the silence. This week's satellite fire detections across Indonesia, laid over two decades of tree cover loss by province and year. Which provinces are burning now, which ones already lost their forest, and how little the two maps actually overlap. • Map the last 7 days of fire hotspots, sized and colored by fire radiative power. • Measure forest loss 2001–2025 per province, in hectares, % of 2000 cover, or CO₂e. • Test fires vs loss with a Spearman rank correlation across provinces.",
-   "stack": "Python, pandas, NumPy, Folium, Plotly, Streamlit",
+   "ringkasan": "",
+   "stack": "pandas, Plotly, Python, Streamlit",
    "live": "https://burning-archipelago.streamlit.app",
    "kode": "https://github.com/Avalon2222/burning-archipelago",
    "topik": [
@@ -136,8 +220,8 @@
    "judul": "Cut the Cable",
    "hook": "Cut one cable. Watch who goes dark.",
    "deskripsi": "Cut one cable. Watch who goes dark. Peta kabel internet bawah laut Indonesia dan simulasi: kabel mana yang putus, daerah mana yang kehilangan jalur. Python · networkx · Plotly · Streamlit",
-   "ringkasan": "Cut one cable. Watch who goes dark. An interactive map of the 118 submarine cables that connect Indonesia to the world and to itself, with a what-if simulator: cut a cable, knock out a landing station, or hit one stretch of sea, and see which coastal towns lose their route out. • Simulate four kinds of failure, from a single cable to a whole sea area like the Sunda Strait. • Model the network as a graph (networkx) and find which landing stations get cut off. • See where Indonesia's international cables actually land, country by country. • Spot the weak points: landing stations that hang on a single cable.",
-   "stack": "Python, networkx, pandas, Plotly, Streamlit",
+   "ringkasan": "",
+   "stack": "networkx, pandas, Plotly, Python, Streamlit",
    "live": "https://cut-the-cable.streamlit.app",
    "kode": "https://github.com/Avalon2222/cut-the-cable",
    "topik": [
@@ -266,6 +350,50 @@
     "text-mining",
     "tf-idf",
     "topic-modeling"
+   ]
+  },
+  {
+   "nama": "dulang-laras",
+   "judul": "Dulang Laras",
+   "hook": "Catering that quotes itself.",
+   "deskripsi": "Catering that quotes itself. Website katering konsep: 32 paket, kalkulator acara, penawaran otomatis ke WhatsApp, kalender tanggal, dan asisten chat AI. Next.js + TypeScript.",
+   "ringkasan": "",
+   "stack": "Next.js, React, TypeScript",
+   "live": "https://dulang-laras.vercel.app",
+   "kode": "https://github.com/Avalon2222/dulang-laras",
+   "topik": [
+    "catering",
+    "chatbot",
+    "concept-project",
+    "indonesia",
+    "landing-page",
+    "nextjs",
+    "react",
+    "typescript",
+    "umkm",
+    "whatsapp"
+   ]
+  },
+  {
+   "nama": "dwara-properti",
+   "judul": "Dwara Properti",
+   "hook": "Six estates. One door.",
+   "deskripsi": "Six estates. One door. Scroll, and the house opens. Situs agen properti perumahan dengan tur rumah lewat gulir, site plan dan denah interaktif, simulasi KPR, dan asisten yang berhitung. Proyek konsep ADFA STONES.",
+   "ringkasan": "Six curated estates. One door to find yours. A residential property agency site built around a scroll-driven home tour: from a wall of estates, the camera closes in on one house, the door opens, and you walk from the living room to the bedroom. Demo: https://dwara.adfastones.com/?lang=en A concept project by ADFA STONES. Dwara is a sample name. The estates, developers, prices, lot stock, testimonials, and addresses are sample data that show how the site works. What is inside: • Scroll-driven home tour. Not a video: a handful of photos composed by one WebGL shader and driven entirely by scroll position. Three scenes, three ways in: a hinged timber door, a sliding glass door, and a walk towards the porch light. Falls back to a plain photo grid without WebGL, without JavaScript, or with reduced motion. • Unit search across 13 home types with filters kept in the URL. • Interactive site plans with lot status, position premiums, and payment estimates. • Interactive floor plans generated from data, with room sizes and photos.",
+   "stack": "Next.js, React, TypeScript",
+   "live": "https://dwara-properti.vercel.app",
+   "kode": "https://github.com/Avalon2222/dwara-properti",
+   "topik": [
+    "chatbot",
+    "indonesia",
+    "mortgage-calculator",
+    "nextjs",
+    "property",
+    "react",
+    "real-estate",
+    "scroll-animation",
+    "typescript",
+    "webgl"
    ]
   },
   {
@@ -438,6 +566,28 @@
    ]
   },
   {
+   "nama": "kafilah-zamrud",
+   "judul": "Kafilah Zamrud",
+   "hook": "Scroll to depart.",
+   "deskripsi": "Scroll to depart. From a registration desk in Jakarta to the Kaaba, one scroll at a time. Website travel umrah & haji dengan perjalanan scroll 3D, kalkulator biaya, manasik interaktif, pelacak pendaftaran, dan asisten tanya jawab. Proyek konsep ADFA STONES.",
+   "ringkasan": "A concept website for an umrah and hajj travel agency. \"Kafilah Zamrud\" is a made-up company, and every address, licence number, package, price, date and testimonial is sample data; the page says so itself. The opening is a scroll-driven film in five acts. The ground scenes are five real photographs, and the flight between them is rendered live in the browser: a 3D airliner in Kafilah Zamrud livery, lit to match the real sky photograph behind it. It starts in the registration office, a boarding pass wipes the view across to the airport terminal, and the light from the terminal windows carries you outside. The aircraft rolls down the runway, rotates and lifts off, the gear folds away, and the frame whites out as it enters cloud. Above the clouds the camera drifts from beside the aircraft to behind it while the day turns into a golden dusk. It drops through cloud once more and lands at Jeddah under the runway lights, with a puff of tyre smoke at touchdown. Night falls on the way to Makkah.",
+   "stack": "Next.js, TypeScript",
+   "live": "https://kafilah-zamrud.vercel.app",
+   "kode": "https://github.com/Avalon2222/kafilah-zamrud",
+   "topik": [
+    "chatbot",
+    "concept-project",
+    "hajj",
+    "nextjs",
+    "scroll-animation",
+    "threejs",
+    "travel-website",
+    "typescript",
+    "umrah",
+    "webgl"
+   ]
+  },
+  {
    "nama": "ketuk-pos",
    "judul": "Ketuk Pos",
    "hook": "Tap. Pay.",
@@ -491,6 +641,28 @@
     "time-lapse",
     "typescript",
     "viirs"
+   ]
+  },
+  {
+   "nama": "notaris-wiradipta",
+   "judul": "Notaris Wiradipta",
+   "hook": "One deed, one scroll.",
+   "deskripsi": "One deed, one scroll. Website kantor Notaris & PPAT: akta diketik, ditandatangani, dan dicap di atas foto asli mengikuti scroll, plus simulasi pajak & biaya, daftar dokumen, lacak berkas, dan verifikasi covernote.",
+   "ringkasan": "A concept website for an Indonesian notary and land deed office (Notaris & PPAT). The office is made up, and every name, decree number, file number and document code is sample data; the page says so itself. The opening follows one sale deed from the first document to the day the certificate carries a new name. It is built from six real photographs rather than 3D models or video: the camera pushes into each photo with depth parallax, and on the photo of a blank sheet the deed is actually typed line by line, signed by four hands and stamped, all drawn live in the browser and tied to the scroll position. Below the story are the tools a notary's clients keep asking for: 19 services searchable in plain words, a document checklist that adapts to the client's situation, a tax and state-fee estimate with the legal basis of every line, file tracking by receipt number, verification of covernotes and legalisations by code, appointment booking, a glossary, and an assistant that answers from the same data the page uses.",
+   "stack": "Next.js, TypeScript",
+   "live": "https://notaris-wiradipta.vercel.app",
+   "kode": "https://github.com/Avalon2222/notaris-wiradipta",
+   "topik": [
+    "chatbot",
+    "indonesia",
+    "landing-page",
+    "legal-tech",
+    "nextjs",
+    "notary",
+    "scroll-animation",
+    "threejs",
+    "typescript",
+    "webgl"
    ]
   },
   {
@@ -656,6 +828,50 @@
    ]
   },
   {
+   "nama": "sangga-wastu",
+   "judul": "Sangga Wastu",
+   "hook": "Scroll to build.",
+   "deskripsi": "Scroll to build. Website kontraktor yang bangunannya berdiri saat di-scroll: dari gambar kerja, struktur, rumah jadi, pintu terbuka, sampai masuk ke interior. Lengkap dengan estimasi biaya, pantau proyek, dan asisten tanya jawab.",
+   "ringkasan": "A concept website for a design & build contractor. \"Sangga Wastu\" is a made-up company, and every address, project, client, price and figure is sample data; the page says so itself. The opening is a scroll-driven scene rendered in the browser. A blueprint of a house turns into bare structure and then into the finished building as two level lines climb the facade, the camera walks up the path, the front door swings open on its hinge, and you end up standing in the living room. A second scene raises a 12-storey office block floor by floor. Both are built from a single still image, a line drawing and a depth map, so the whole thing weighs about 3 MB and needs no video. Below the scenes: a cost estimator (building type, area, storeys, specification, region, extras) with a cost breakdown, payment stages and a shareable link; a project tracking dashboard with an S-curve of planned versus actual progress, milestones, weekly log and payment stages; a filterable project index; a before/after slider; and a survey form that writes the WhatsApp message for you.",
+   "stack": "Next.js, TypeScript",
+   "live": "https://sangga-wastu.vercel.app",
+   "kode": "https://github.com/Avalon2222/sangga-wastu",
+   "topik": [
+    "chatbot",
+    "construction",
+    "contractor",
+    "indonesia",
+    "landing-page",
+    "nextjs",
+    "scroll-animation",
+    "threejs",
+    "typescript",
+    "webgl"
+   ]
+  },
+  {
+   "nama": "sekar-janji",
+   "judul": "Sekar Janji",
+   "hook": "All you have to say is yes.",
+   "deskripsi": "All you have to say is yes. Website wedding planner & organizer di Bali dengan cerita scroll: pintu studio terbuka, pilih paket, sampai janji di tebing Uluwatu saat matahari terbenam. Next.js + WebGL.",
+   "ringkasan": "",
+   "stack": "Next.js, React, TypeScript",
+   "live": "https://sekar-janji.vercel.app",
+   "kode": "https://github.com/Avalon2222/sekar-janji",
+   "topik": [
+    "bali",
+    "indonesia",
+    "landing-page",
+    "nextjs",
+    "react",
+    "scroll-animation",
+    "typescript",
+    "webgl",
+    "wedding",
+    "wedding-organizer"
+   ]
+  },
+  {
    "nama": "sela-coffee",
    "judul": "Sela Coffee",
    "hook": "☕ A café website that actually sells.",
@@ -682,7 +898,7 @@
    "judul": "Sigap Wa",
    "hook": "⚡ Shop closed, chats still answered.",
    "deskripsi": "⚡ Shop closed, chats still answered. Asisten WhatsApp AI yang jaga toko 24 jam: cek stok, ongkir, order sampai QRIS, plus dashboard pemilik live.",
-   "ringkasan": "Sigap is a WhatsApp AI assistant demo for online shops. Customers ask about stock, colours and shipping, then order all the way to a QRIS invoice inside the chat, while the owner dashboard shows chats, orders and stock update live. The shop (Rinai Hijab, Malang) is fictional; the assistant is real. The AI only proposes actions; prices, stock, shipping and totals are always computed by the shop engine. Without an API key it runs in a rule-based quick mode. ENG | ID toggle in the top bar.",
+   "ringkasan": "Sigap is a WhatsApp AI assistant demo for online shops. Customers ask about stock, colours and shipping, order, and pay from the invoice inside the chat, while the owner dashboard shows chats, orders, payments and stock update live. A one-minute guided demo plays the whole journey in five parts, and every part can also be tried by hand. The shop (Rinai Hijab, Malang) is fictional; the assistant is real. The AI only proposes actions; prices, stock, shipping and totals are always computed by the shop engine, and an order only turns to paid when the (simulated) payment gateway reports the money. Without an API key it runs in a rule-based quick mode. ENG | ID toggle in the top bar.",
    "stack": "Next.js, TypeScript",
    "live": "https://sigap-wa.vercel.app",
    "kode": "https://github.com/Avalon2222/sigap-wa",
@@ -733,8 +949,8 @@
    "judul": "Talk to the Data",
    "hook": "The data finally talks back.",
    "deskripsi": "The data finally talks back. An all-in-one chatbot over seven open-data projects: plain-language questions in, pandas-computed answers with Plotly charts and sources out. Never invents a number.",
-   "ringkasan": "The data finally talks back. One chatbot over twenty-five other open-data projects. Ask in plain English or Indonesian; a large language model turns the question into a small structured query, pandas runs it, Plotly draws it, and the answer comes back with the exact rows it was built from. No made-up numbers: if the data can't answer, it says so. • Ask about budgets, Bitcoin, earthquakes, ships, satellites, air quality, conflicts, hoaxes, Palantir's customers, contracts, and war-time stock moves, and more. • Verify every answer: the source project, dataset, and result table are one click away. • Query 73 datasets without any API key using the built-in query builder. • Switch between English and Indonesian: a language picker greets first-time visitors, the choice sticks for the session and lives in the URL (?lang=en or ?lang=id). • Inspect the tool-calling loop in learning mode, including failed attempts and how they were fixed.",
-   "stack": "Python, pandas, Plotly, Folium, Streamlit, LLM tool calling (Groq or Gemini free tier)",
+   "ringkasan": "",
+   "stack": "pandas, Plotly, Python, Streamlit",
    "live": "https://talk-to-the-data.streamlit.app",
    "kode": "https://github.com/Avalon2222/talk-to-the-data",
    "topik": [
@@ -756,7 +972,7 @@
    "judul": "Telusur",
    "hook": "Every answer, traced back to the page.",
    "deskripsi": "Every answer, traced back to the page. Asisten dokumen AI yang menjawab SOP kantor lengkap dengan pasal sumbernya.",
-   "ringkasan": "Telusur is an AI assistant for internal documents. Staff ask in plain Indonesian or English; Telusur finds the matching clauses across the clinic's SOPs and policies and answers only from what they say, with numbered citations. Click a citation and the original clause opens beside the answer, highlighted. If the documents don't cover a question, it says so and names who to ask instead of guessing. Visitors can also drop in their own PDF: it is read in the browser, never uploaded, and only the passages a question needs are sent to the model. Built with Next.js, TypeScript, BM25 search, PDF.js and Groq.",
+   "ringkasan": "",
    "stack": "Next.js, TypeScript",
    "live": "https://telusur-ai.vercel.app",
    "kode": "https://github.com/Avalon2222/telusur",
@@ -871,6 +1087,17 @@
    ]
   },
   {
+   "nama": "warnet-adfa",
+   "judul": "Warnet Adfa",
+   "hook": "Play whenever. The lights never go out.",
+   "deskripsi": "Play whenever. The lights never go out. Demo website gaming hall & cafe 24 jam: kalkulator paket, promo yang tahu tanggal, booking via WhatsApp. Proyek konsep ADFA STONES.",
+   "ringkasan": "A demo website for a 24-hour gaming hall and cafe. \"Warnet ADFA\" is a sample name, and the address, contacts, prices, menu and promos are sample data; the page says so on every screen. The visual language comes from the room itself: circuit-trace LED lines, chamfered corners, white console pods, a violet PC arena, and a red sign. The header has a light switch that re-tints the whole page the way each zone is lit. Under the hood there is a package calculator that finds the cheapest mix of 1, 3 and 5 hour packages (and compares the flat overnight package), a booking form that follows the house booking terms and writes the WhatsApp message for you, date-aware promos, a searchable game list, the cafe menu, and a chat assistant that turns \"PS5 tonight at 9, 5 hours\" into a price card and a pre-filled booking form. Totals always come from the pricing engine, never from the language model. One flag, official in src/data/site.ts, turns the demo into a real site once the business details are filled in.",
+   "stack": "TypeScript",
+   "live": "https://warnet-adfa.vercel.app",
+   "kode": "https://github.com/Avalon2222/warnet-adfa",
+   "topik": []
+  },
+  {
    "nama": "who-owns-the-sky",
    "judul": "Who Owns the Sky",
    "hook": "Every plane leaves a trail.",
@@ -927,8 +1154,8 @@
    "judul": "Who Watches Indonesia",
    "hook": "Look up. Someone is already looking down.",
    "deskripsi": "Look up. Someone is already looking down. Peta live satelit di atas Indonesia: satelit Indonesia vs asing, siapa yang paling sering mengintai, dan jam berapa. Python · sgp4 · Plotly · Streamlit",
-   "ringkasan": "Look up. Someone is already looking down. A live satellite tracker over Indonesia that separates Indonesian satellites from foreign ones, counts how often each country's military and imaging satellites pass over the archipelago, and shows which geostationary satellites are parked above it permanently. • See every satellite above Indonesia right now, grouped by owner and mission. • Rank countries by reconnaissance passes over the next 6 to 48 hours, military vs commercial. • Track any satellite: ground track, orbit data, and its next passes over Indonesia.",
-   "stack": "Python, sgp4, pandas, NumPy, Plotly, Streamlit",
+   "ringkasan": "",
+   "stack": "Plotly, Python, Streamlit",
    "live": "https://who-watches-indonesia.streamlit.app",
    "kode": "https://github.com/Avalon2222/who-watches-indonesia",
    "topik": [
