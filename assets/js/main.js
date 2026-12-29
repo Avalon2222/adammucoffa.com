@@ -51,7 +51,7 @@
     m3_title: "Dirikan monumennya.",
     m3_desc: "Hasilnya dirilis sebagai peta, dashboard, atau alat. Cepat, terbuka, dan dibuat agar orang kembali membukanya.",
     work_label: "Karya pilihan",
-    work_title: "Tiga penaklukan yang layak diklik.",
+    work_title: "Empat penaklukan yang layak diklik.",
     work_sub: "Dari 22+ proyek. Semuanya live, jadi silakan diutak-atik.",
     p1_kicker: "Geospasial · Pertahanan",
     p1_hook: "Nusantara tidak pernah tidur. Begitu juga sang mata.",
@@ -62,6 +62,9 @@
     p3_kicker: "Keamanan siber · Threat intel",
     p3_hook: "Siapa yang sedang mengetuk pintu digital Indonesia?",
     p3_desc: "Peta ancaman bergaya film hacker yang tetap jujur soal apa yang ditampilkannya. Asal serangan melengkung menuju Indonesia di globe WebGL gelap, ditimbang dari data Cloudflare Radar, sementara host lokal yang tertangkap menyebar malware atau membobol login berdenyut di tingkat kota. Pipeline membangun ulang datanya tiap dua jam.",
+    p4_kicker: "Iklim · Infrastruktur",
+    p4_hook: "Tempat awan menyentuh tanah.",
+    p4_desc: "Atlas hidup data center dunia: 3.722 lokasi di 120 negara, lengkap dengan listrik yang dipakai, air yang diminum, dan hal yang bisa menghentikannya. Cuaca dan tujuh belas jaringan listrik masuk secara live, pemandu AI menjawab dari datanya, dan titik mana pun di bumi bisa dinilai untuk lokasi berikutnya.",
     btn_live: "Demo live",
     btn_code: "Kode",
     work_more: "Lihat semua 22+ proyek di GitHub",
@@ -117,7 +120,7 @@
     en: null,
     id: {
       title: "Adam Mucoffa · Kami memahat data Anda menjadi monumen",
-      description: "Adam Mucoffa mengubah data publik menjadi peta, dashboard, dan alat. Tiga proyek unggulan, kontribusi open source, dan cara menghubunginya."
+      description: "Adam Mucoffa mengubah data publik menjadi peta, dashboard, dan alat. Empat proyek unggulan, kontribusi open source, dan cara menghubunginya."
     }
   };
 

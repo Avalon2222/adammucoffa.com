@@ -24,6 +24,9 @@ const TERLARANG = /\b(ITB|Institut Teknologi Bandung|S2|S-2|magister|master'?s|t
 const INDONESIA = /\b(yang|dan|dari|untuk|dengan|peta|ala|di|ke)\b/i;
 const MAKS_RINGKASAN = 1100;
 
+/** Proyek yang namanya sudah berbeda dari nama reponya. */
+const NAMA = { "dc-impact-dashboard": "Aquarius" };
+
 const SINGKATAN = { btc: "BTC", dc: "DC", id: "ID", gis: "GIS", pltr: "PLTR" };
 const KATA_KECIL = new Set(["of", "the", "to", "vs", "from"]);
 const TEKNOLOGI = {
@@ -121,6 +124,7 @@ function stackDariTopik(topik, bahasa) {
 }
 
 function judul(nama) {
+  if (NAMA[nama]) return NAMA[nama];
   if (nama.includes(".")) return nama; // nama domain dibiarkan apa adanya
   return nama
     .split("-")

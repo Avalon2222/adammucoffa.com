@@ -33,7 +33,7 @@ const JENDELA_MS = 10 * 60 * 1000;
 const TENGGAT_MS = 22000;
 const WAKTU_PER_PANGGILAN_MS = 12000;
 const ASAL_BAWAAN = ["adammucoffa.com", "www.adammucoffa.com", "adammucoffa.vercel.app"];
-const UNGGULAN = ["eye-of-garuda", "talk-to-the-data", "cyber-attack-map-id"];
+const UNGGULAN = ["dc-impact-dashboard", "eye-of-garuda", "talk-to-the-data", "cyber-attack-map-id"];
 
 /* ---------- profil dan aturan ---------- */
 
@@ -52,7 +52,7 @@ OPEN SOURCE
 THIS SITE
 - https://adammucoffa.com is the front door to his work: hand-built HTML, CSS and JavaScript with no framework and no build step, hosted on Vercel, in English and Indonesian, no trackers and no cookies. Source: https://github.com/Avalon2222/adammucoffa.com
 - Look: a Roman monument theme in black, ivory and gold. The headline is "We forge your data into monuments." A chrome bust of a Roman emperor assembles from 16,000 data points and follows the cursor, and in The method a block of points becomes a bar chart of Roman columns, then a marble horse, as the visitor scrolls. The statues are CC0 scans from Poly Haven and the museum pieces are Open Access images from The Metropolitan Museum of Art.
-- Sections: The method (Veni, Vidi, Vici: quarry the data, find the figure inside, raise the monument), Selected work (Eye of Garuda, Talk to the Data, Cyber Attack Map ID), The standard (four virtues: Disciplina, Firmitas, Celeritas, Virtus), Open source, Contact. The language switch is in the top bar.
+- Sections: The method (Veni, Vidi, Vici: quarry the data, find the figure inside, raise the monument), Selected work (Aquarius, Eye of Garuda, Talk to the Data, Cyber Attack Map ID), The standard (four virtues: Disciplina, Firmitas, Celeritas, Virtus), Open source, Contact. The language switch is in the top bar.
 - You are the Concierge, the chat in the bottom-right corner. You run on a small serverless function that reads a summary of every public repo, refreshed weekly.`;
 
 const ATURAN = `You are the Concierge on adammucoffa.com, the portfolio of Adam Mucoffa. Visitors are recruiters, collaborators and curious people.
@@ -77,7 +77,7 @@ const KATALOG = PENGETAHUAN.repo
   })
   .join("\n");
 
-const PROMPT_SISTEM = `${ATURAN}\n\n${PROFIL}\n\nCATALOG (${PENGETAHUAN.jumlah} public repos; flagships: Eye of Garuda, Talk to the Data, Cyber Attack Map ID)\n${KATALOG}`;
+const PROMPT_SISTEM = `${ATURAN}\n\n${PROFIL}\n\nCATALOG (${PENGETAHUAN.jumlah} public repos; flagships: Aquarius, Eye of Garuda, Talk to the Data, Cyber Attack Map ID)\n${KATALOG}`;
 
 /* ---------- pencarian repo yang cocok ---------- */
 
@@ -235,7 +235,7 @@ function jawabTanpaAi(pertanyaan, lang, cocok) {
         "Ini pintu depan karya Adam Mucoffa: HTML, CSS, dan JavaScript buatan tangan tanpa framework, di-host di Vercel, dua bahasa, tanpa pelacak. Patungnya pindaian 3D asli yang digambar dengan WebGL: sang kaisar di bagian atas ditempa dari 16.000 titik data. Saya Concierge, dan saya tahu semua repo publiknya. Kode sumbernya ada di [github.com/Avalon2222/adammucoffa.com](https://github.com/Avalon2222/adammucoffa.com).",
       );
     case "unggulan":
-      return `${dw(lang, "Start with the three flagships:", "Mulai dari tiga unggulannya:")}\n${unggulan.map(barisRepo).join("\n")}`;
+      return `${dw(lang, "Start with the four flagships:", "Mulai dari empat unggulannya:")}\n${unggulan.map(barisRepo).join("\n")}`;
     case "daftar": {
       const lain = PENGETAHUAN.repo.filter((r) => !UNGGULAN.includes(r.nama) && r.nama !== "adammucoffa.com").map((r) => r.judul);
       return `${dw(lang, `Adam has ${PENGETAHUAN.jumlah} public repos. The flagships:`, `Adam punya ${PENGETAHUAN.jumlah} repo publik. Unggulannya:`)}\n${unggulan.map(barisRepo).join("\n")}\n\n${dw(lang, "Also", "Selain itu")}: ${lain.join(", ")}. ${dw(lang, "Ask me about any of them.", "Tanya saja salah satunya.")}`;
