@@ -268,12 +268,12 @@
   },
   {
    "nama": "dc-impact-dashboard",
-   "judul": "DC Impact Dashboard",
-   "hook": "The machines are thirsty.",
-   "deskripsi": "The machines are thirsty. Peta interaktif listrik & air yang ditelan data center Indonesia, dibandingkan jatah warga di sekitarnya. Python · Plotly · Streamlit",
-   "ringkasan": "How thirsty is the cloud? An interactive dashboard that maps 27 data centers in Indonesia and estimates how much electricity and cooling water each one uses, then translates those numbers into something people can feel: how many residents, households, or water trucks that equals. • Map every facility by IT capacity (MW) and status: operating, under construction, or planned. • Estimate power and water from PUE, WUE and utilization, with three cooling-technology scenarios. • Compare a single facility against the needs of a neighborhood, village, or district. • Query everything with SQL: the data lives in a DuckDB file with saved queries and a read-only SQL explorer. • Predict PUE from climate: a Ridge model trained on 868 campus-quarters of Google's published PUE, evaluated with leave-campus-out cross-validation (MAE 0.019 vs 0.026 baseline, R² 0.34), then applied to Indonesian sites. The water model honestly failed its quality gate, and the dashboard says so. • Serve the same numbers over HTTP with a FastAPI service (Docker image included).",
-   "stack": "Python, pandas, DuckDB, scikit-learn, FastAPI, Plotly, Streamlit",
-   "live": "https://dc-impact-dashboard.streamlit.app",
+   "judul": "Aquarius",
+   "hook": "Where the cloud touches the ground.",
+   "deskripsi": "Where the cloud touches the ground. A living atlas of the world's data centers: 3,700+ sites on an interactive globe, with their power, water, carbon and hazards, a siting studio, and an AI guide. The older Streamlit lab lives at https://dc-impact-dashboard.streamlit.app",
+   "ringkasan": "Aquarius is an interactive atlas of the world's data centers: 3,700+ sites, 120 countries, about 890 operators. • A living globe, lit by the real position of the sun, with six lenses: power, water, carbon, heat, hazards and network. • A full page for every site: satellite view, a 3D model of the campus and its ground, power, electricity, water, emissions, six physical risks, the local grid, nearby power plants and every source. • Live data: 17 power grids by the hour, a global wet-bulb heat map from NOAA, weather, earthquakes, floods, fires, cloud status and industry news. Anything older than six hours is dropped. • A siting studio: set what matters, watch the planet repaint, click any point on Earth and get a verdict. • AI that has to show its data: search in plain language, a chatbot, and written briefings. Every answer is built from figures fetched from the atlas and shown next to it. • Open: CSV, GeoJSON and a public API without a key. English and Indonesian. Works on phones. Every number says how it is known: ● live, ■ reported, ◇ estimated.",
+   "stack": "Next.js, React, TypeScript, MapLibre GL, three.js, Python, DuckDB",
+   "live": "https://aquarius.adammucoffa.com",
    "kode": "https://github.com/Avalon2222/dc-impact-dashboard",
    "topik": [
     "dashboard",

@@ -24,8 +24,16 @@ const TERLARANG = /\b(ITB|Institut Teknologi Bandung|S2|S-2|magister|master'?s|t
 const INDONESIA = /\b(yang|dan|dari|untuk|dengan|peta|ala|di|ke)\b/i;
 const MAKS_RINGKASAN = 1100;
 
-/** Proyek yang namanya sudah berbeda dari nama reponya. */
-const NAMA = { "dc-impact-dashboard": "Aquarius" };
+/** Proyek yang nama, alamat, dan perkenalannya sudah berbeda dari yang tertulis di repo-nya. */
+const GANTI = {
+  "dc-impact-dashboard": {
+    judul: "Aquarius",
+    live: "https://aquarius.adammucoffa.com",
+    hook: "Where the cloud touches the ground.",
+    deskripsi: "Where the cloud touches the ground. A living atlas of the world's data centers: 3,700+ sites on an interactive globe, with their power, water, carbon and hazards, a siting studio, and an AI guide. The older Streamlit lab lives at https://dc-impact-dashboard.streamlit.app",
+    stack: "Next.js, React, TypeScript, MapLibre GL, three.js, Python, DuckDB",
+  },
+};
 
 const SINGKATAN = { btc: "BTC", dc: "DC", id: "ID", gis: "GIS", pltr: "PLTR" };
 const KATA_KECIL = new Set(["of", "the", "to", "vs", "from"]);
@@ -124,7 +132,6 @@ function stackDariTopik(topik, bahasa) {
 }
 
 function judul(nama) {
-  if (NAMA[nama]) return NAMA[nama];
   if (nama.includes(".")) return nama; // nama domain dibiarkan apa adanya
   return nama
     .split("-")
@@ -153,8 +160,9 @@ for (const r of semua.filter((r) => !r.private && !r.fork && !r.archived && !LEW
     live: r.homepage || "",
     kode: r.html_url,
     topik: r.topics ?? [],
+    ...GANTI[r.name],
   });
-  console.log(`${r.name.padEnd(28)} ringkasan ${String(repo.at(-1).ringkasan.length).padStart(4)} huruf  ${r.homepage || "-"}`);
+  console.log(`${r.name.padEnd(28)} ringkasan ${String(repo.at(-1).ringkasan.length).padStart(4)} huruf  ${repo.at(-1).live || "-"}`);
 }
 
 if (repo.length < 5) throw new Error(`Hanya ${repo.length} repo terbaca, berkas lama dipertahankan.`);
