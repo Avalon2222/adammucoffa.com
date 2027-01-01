@@ -14,11 +14,12 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
+          cache: npm
+      - run: npm ci
       - name: Periksa sintaks
         run: |
-          node --check api/chat.js
-          node --check assets/js/main.js
-          node --check assets/js/chat.js
-          node --check assets/js/patung.js
-      - name: Tes asisten
-        run: node tests/uji_chat.js
+          for berkas in api/*.js api/_inti/*.js scripts/*.js scripts/*.mjs assets/js/*.js; do
+            node --input-type=module --check < "$berkas" 2>/dev/null || node --check "$berkas"
+          done
+      - name: Tes asisten, akun, dan dashboard
+        run: npm test
