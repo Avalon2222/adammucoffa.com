@@ -1,0 +1,19 @@
+{
+  "name": "adammucoffa.com",
+  "private": true,
+  "description": "Halamannya HTML, CSS, dan JavaScript biasa tanpa build. Paket di sini cuma dipakai fungsi di api/.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node scripts/server_lokal.js",
+    "test": "node tests/uji_chat.js && node tests/uji_akun.js && node tests/uji_istana.js"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
+    "uqr": "^0.1.3"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4"
+  }
+}
