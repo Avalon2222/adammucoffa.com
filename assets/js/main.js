@@ -26,6 +26,9 @@
     nav_work: "Karya",
     nav_oss: "Open source",
     nav_contact: "Kontak",
+    nav_login: "Masuk",
+    nav_register: "Daftar",
+    nav_home: "Ke halaman depan",
     hero_eyebrow: "Data · Peta · Software",
     hero_title: "Kami memahat data Anda <em>menjadi monumen.</em>",
     hero_lead: "Data publik itu batu mentah: berat, jarang dibaca, dan ada di mana-mana. Adam Mucoffa memahatnya menjadi peta, dashboard, dan alat yang benar-benar dibuka lebih dari sekali. Berlatar Ilmu Komputer dan Teknik Komputer.",
@@ -97,7 +100,8 @@
     c_email: "Email",
     c_cv: "Curriculum vitae",
     c_cv_value: "Tersedia atas permintaan",
-    foot_note: "Dibuat manual. Tanpa pelacak, tanpa cookie.",
+    foot_note: "Dibuat manual. Tanpa pelacak pihak ketiga.",
+    foot_privacy: "Privasi",
     foot_source: "Kode sumber",
     foot_top: "Kembali ke atas",
     foot_credit: 'Pindaian patung dari <a href="https://polyhaven.com" target="_blank" rel="noopener">Poly Haven</a> (CC0). Koleksi museum dari <a href="https://www.metmuseum.org/art/collection" target="_blank" rel="noopener">The Metropolitan Museum of Art</a>, Open Access.',
@@ -108,7 +112,7 @@
     chat_label: "Pertanyaan Anda",
     chat_ph: "Tanya soal proyek, atau apa saja",
     chat_send: "Kirim",
-    chat_note: "Jawaban bersumber dari repo publik Adam. Pertanyaan dikirim ke model AI, jadi jangan tulis hal pribadi."
+    chat_note: 'Jawaban bersumber dari repo publik Adam. Pertanyaan dikirim ke model AI dan disimpan 180 hari, jadi jangan tulis hal pribadi. <a href="/privacy">Privasi</a>'
   };
 
   var STATUS = {
@@ -123,6 +127,9 @@
       description: "Adam Mucoffa mengubah data publik menjadi peta, dashboard, dan alat. Empat proyek unggulan, kontribusi open source, dan cara menghubunginya."
     }
   };
+
+  /* halaman selain beranda menaruh judul Indonesianya sendiri di <html data-judul-id="..."> */
+  if (root.hasAttribute("data-judul-id")) META.id = { title: root.getAttribute("data-judul-id"), description: root.getAttribute("data-desk-id") || "" };
 
   function simpan(kunci, nilai) {
     try {

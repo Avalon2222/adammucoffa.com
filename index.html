@@ -36,8 +36,10 @@
   <link rel="preload" href="/assets/sculpt/kaisar-relief-1k.jpg" as="image" media="(max-width: 899px)">
   <link rel="stylesheet" href="/assets/css/style.css">
   <script src="/assets/js/main.js"></script>
+  <script src="/assets/js/sesi.js"></script>
   <script src="/assets/js/patung.js" defer></script>
   <script src="/assets/js/chat.js" defer></script>
+  <script src="/assets/js/jejak.js" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -92,6 +94,10 @@
       <div class="lang" role="group" aria-label="Language / Bahasa">
         <button type="button" data-set-lang="en" aria-pressed="true" lang="en" title="English">EN</button>
         <button type="button" data-set-lang="id" aria-pressed="false" lang="id" title="Bahasa Indonesia">ID</button>
+      </div>
+      <div class="sesi" data-sesi>
+        <a class="sesi-masuk" href="/login" data-i18n="nav_login">Login</a>
+        <a class="sesi-daftar" href="/register" data-i18n="nav_register">Register</a>
       </div>
     </div>
     <span class="ukur" aria-hidden="true"><i data-gulir></i></span>
@@ -451,8 +457,8 @@
     <div class="wrap foot-in">
       <p class="foot-moto" lang="la" aria-hidden="true">Acta · Non · Verba</p>
       <div class="foot-baris">
-        <p>© <span title="2026">MMXXVI</span> Adam Mucoffa. <span data-i18n="foot_note">Built by hand. No trackers, no cookies.</span></p>
-        <p><a href="https://github.com/Avalon2222/adammucoffa.com" target="_blank" rel="noopener" data-i18n="foot_source">Source</a> · <a href="#top" data-i18n="foot_top">Back to top</a></p>
+        <p>© <span title="2026">MMXXVI</span> Adam Mucoffa. <span data-i18n="foot_note">Built by hand. No third-party trackers.</span></p>
+        <p><a href="https://github.com/Avalon2222/adammucoffa.com" target="_blank" rel="noopener" data-i18n="foot_source">Source</a> · <a href="/privacy" data-i18n="foot_privacy">Privacy</a> · <a href="#top" data-i18n="foot_top">Back to top</a></p>
       </div>
       <p class="foot-kredit" data-i18n="foot_credit">Statue scans from <a href="https://polyhaven.com" target="_blank" rel="noopener">Poly Haven</a> (CC0). Museum pieces from <a href="https://www.metmuseum.org/art/collection" target="_blank" rel="noopener">The Metropolitan Museum of Art</a>, Open Access.</p>
     </div>
@@ -486,7 +492,7 @@
         <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
       </button>
     </form>
-    <p class="chat-note" data-i18n="chat_note">Answers draw on Adam's public repos. Questions go to an AI model, so leave out anything private.</p>
+    <p class="chat-note" data-i18n="chat_note">Answers draw on Adam's public repos. Questions go to an AI model and are kept for 180 days, so leave out anything private. <a href="/privacy">Privacy</a></p>
   </section>
 
   <div class="picker" id="picker" role="group" aria-label="Language / Bahasa" hidden>
