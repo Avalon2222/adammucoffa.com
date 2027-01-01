@@ -21,6 +21,9 @@
       mode_ai: "AI mode · online",
       mode_faq: "Quick answers mode",
       mengetik: "Concierge is typing",
+      sapa_nama: "Good to see you, {nama}. I'm the **Concierge**. Ask me about any project Adam has shipped, his open source work, or how to reach him.",
+      sapa_kaisar: "Ave, Emperor. I know every repo you have shipped, and I can tell you how the site is doing today.",
+      saran_kaisar: ["How many visitors did I get today?", "How was the last week?", "Which project should I open first?"],
       galat_laju: "That was a lot of questions in a short time. Give me a few minutes, or email Adam at **adammucoffa@gmail.com**.",
       galat_jaringan: "I couldn't reach the desk just now. Please try again in a moment.",
     },
@@ -31,6 +34,9 @@
       mode_ai: "Mode AI · online",
       mode_faq: "Mode jawaban cepat",
       mengetik: "Concierge sedang mengetik",
+      sapa_nama: "Senang bertemu lagi, {nama}. Saya **Concierge**. Tanya saja soal proyek Adam, kontribusi open source-nya, atau cara menghubunginya.",
+      sapa_kaisar: "Ave, Emperor. Saya hafal semua repo Anda, dan bisa melaporkan keadaan situs hari ini.",
+      saran_kaisar: ["Ada berapa pengunjung hari ini?", "Bagaimana seminggu terakhir?", "Proyek mana yang sebaiknya dibuka dulu?"],
       galat_laju: "Pertanyaannya banyak sekali dalam waktu singkat. Beri saya beberapa menit, atau email Adam di **adammucoffa@gmail.com**.",
       galat_jaringan: "Saya belum bisa menghubungi meja depan. Coba lagi sebentar lagi.",
     },
@@ -41,6 +47,28 @@
   }
   function t(kunci) {
     return KAMUS[bahasa()][kunci];
+  }
+
+  /* kode acak untuk obrolan di tab ini, supaya tanya jawabnya terkumpul jadi satu percakapan */
+  function kodePercakapan() {
+    var kode = null;
+    try {
+      kode = sessionStorage.getItem("am.percakapan");
+    } catch (e) {
+      /* penyimpanan diblokir: kode baru tiap halaman */
+    }
+    if (kode) return kode;
+    kode = Array.prototype.map
+      .call(crypto.getRandomValues(new Uint8Array(12)), function (b) {
+        return ("0" + b.toString(16)).slice(-2);
+      })
+      .join("");
+    try {
+      sessionStorage.setItem("am.percakapan", kode);
+    } catch (e) {
+      /* tidak apa-apa */
+    }
+    return kode;
   }
 
   /* ---------- Markdown sederhana ke DOM ---------- */
@@ -140,6 +168,7 @@
     var sibuk = false;
     var mode = "siap";
     var sambutan = null;
+    var percakapan = kodePercakapan();
 
     tombol.hidden = false;
 
@@ -171,7 +200,8 @@
         return;
       }
       saran.hidden = false;
-      t("saran").forEach(function (teks) {
+      var saya = window.amPengguna;
+      t(saya && saya.peran === "emperor" ? "saran_kaisar" : "saran").forEach(function (teks) {
         var b = doc.createElement("button");
         b.type = "button";
         b.className = "chip";
@@ -185,7 +215,9 @@
 
     function sapa() {
       if (sambutan) sambutan.remove();
-      sambutan = gelembung("assistant", t("sapa"));
+      var saya = window.amPengguna;
+      var teks = !saya ? t("sapa") : saya.peran === "emperor" ? t("sapa_kaisar") : t("sapa_nama").replace("{nama}", saya.nama.split(" ")[0].replace(/[*`[\]]/g, ""));
+      sambutan = gelembung("assistant", teks);
       if (log.firstChild !== sambutan) log.insertBefore(sambutan, log.firstChild);
     }
 
@@ -203,6 +235,7 @@
     function tanya(teks) {
       teks = String(teks || "").trim();
       if (!teks || sibuk) return;
+      if (!riwayat.length) doc.dispatchEvent(new CustomEvent("am:obrolan"));
       riwayat.push({ role: "user", content: teks });
       gelembung("user", teks);
       isiSaran();
@@ -221,7 +254,7 @@
       fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ lang: bahasa(), messages: riwayat.slice(-MAKS_RIWAYAT) }),
+        body: JSON.stringify({ lang: bahasa(), percakapan: percakapan, messages: riwayat.slice(-MAKS_RIWAYAT) }),
       })
         .then(function (res) {
           if (res.status === 429) return { galat: "galat_laju" };
@@ -298,14 +331,19 @@
     });
     masukan.addEventListener("input", aturTinggi);
 
-    doc.addEventListener("am:lang", function () {
+    function sapaUlang() {
       if (!sambutan) return;
       tulisMode();
       if (!riwayat.length) {
         sapa();
         isiSaran();
       }
-    });
+    }
+    doc.addEventListener("am:lang", sapaUlang);
+    doc.addEventListener("am:masuk", sapaUlang);
+
+    /* tautan dari halaman lain: /#chat langsung membuka jendelanya */
+    if (location.hash === "#chat") buka();
   }
 
   if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", mulai);
