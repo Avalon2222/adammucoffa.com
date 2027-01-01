@@ -5,13 +5,19 @@
  *   3. Kirim ke API chat yang kompatibel OpenAI (Groq, tier gratis): aturan + profil + katalog semua repo
  *      di prompt sistem, rincian repo yang cocok ditempel di pesan terakhir.
  * Tanpa kunci (GROQ_API_KEY), atau kalau semua model gagal, jawaban disusun langsung dari data yang sama
- * (mode "faq"), jadi asistennya tetap berguna. Isi obrolan tidak dicatat di log.
+ * (mode "faq"), jadi asistennya tetap berguna. Isi obrolan tidak dicatat di log server; kalau databasenya
+ * ada, tanya jawabnya disimpan 180 hari supaya pemilik situs bisa membacanya (lihat privacy.html).
  */
 
 "use strict";
 
 const { createHash } = require("node:crypto");
 const PENGETAHUAN = require("./_pengetahuan.json");
+const { sql, adaDatabase } = require("./_inti/db.js");
+const { kirim, bacaBadan, asalDiizinkan, ipDari } = require("./_inti/http.js");
+const { pengunjungDari } = require("./_inti/pengunjung.js");
+const { penggunaDari } = require("./_inti/akun.js");
+const { jendela, ringkas } = require("./_inti/laporan.js");
 
 const URL_API = process.env.CHAT_API_URL || "https://api.groq.com/openai/v1/chat/completions";
 
@@ -32,7 +38,6 @@ const BATAS_PER_IP = 20; // permintaan per 10 menit
 const JENDELA_MS = 10 * 60 * 1000;
 const TENGGAT_MS = 22000;
 const WAKTU_PER_PANGGILAN_MS = 12000;
-const ASAL_BAWAAN = ["adammucoffa.com", "www.adammucoffa.com", "adammucoffa.vercel.app"];
 const UNGGULAN = ["dc-impact-dashboard", "eye-of-garuda", "talk-to-the-data", "cyber-attack-map-id"];
 
 /* ---------- profil dan aturan ---------- */
@@ -50,7 +55,7 @@ OPEN SOURCE
 - Submitted and in review: visgl/deck.gl #11312 (pydeck serializes NumPy arrays and scalars as JSON values); plotly/plotly.py #5901 (Plotly Express hierarchy charts with a categorical color column). The site shows their current status.
 
 THIS SITE
-- https://adammucoffa.com is the front door to his work: hand-built HTML, CSS and JavaScript with no framework and no build step, hosted on Vercel, in English and Indonesian, no trackers and no cookies. Source: https://github.com/Avalon2222/adammucoffa.com
+- https://adammucoffa.com is the front door to his work: hand-built HTML, CSS and JavaScript with no framework and no build step, hosted on Vercel, in English and Indonesian, with no ads and no third-party trackers. It counts visits itself without cookies, and a cookie is set only for people who sign in. Visitors can register an account (Register in the top bar) to keep their conversations with you; privacy details: https://adammucoffa.com/privacy. Source: https://github.com/Avalon2222/adammucoffa.com
 - Look: a Roman monument theme in black, ivory and gold. The headline is "We forge your data into monuments." A chrome bust of a Roman emperor assembles from 16,000 data points and follows the cursor, and in The method a block of points becomes a bar chart of Roman columns, then a marble horse, as the visitor scrolls. The statues are CC0 scans from Poly Haven and the museum pieces are Open Access images from The Metropolitan Museum of Art.
 - Sections: The method (Veni, Vidi, Vici: quarry the data, find the figure inside, raise the monument), Selected work (Aquarius, Eye of Garuda, Talk to the Data, Cyber Attack Map ID), The standard (four virtues: Disciplina, Firmitas, Celeritas, Virtus), Open source, Contact. The language switch is in the top bar.
 - You are the Concierge, the chat in the bottom-right corner. You run on a small serverless function that reads a summary of every public repo, refreshed weekly.`;
@@ -231,8 +236,8 @@ function jawabTanpaAi(pertanyaan, lang, cocok) {
     case "situs":
       return dw(
         lang,
-        "This is the front door to Adam Mucoffa's work: hand-built HTML, CSS and JavaScript, no framework, hosted on Vercel, in English and Indonesian, with no trackers. The statues are real 3D scans, drawn in WebGL: the emperor up top is forged from 16,000 data points. I'm the Concierge, and I know every public repo he has. The source is at [github.com/Avalon2222/adammucoffa.com](https://github.com/Avalon2222/adammucoffa.com).",
-        "Ini pintu depan karya Adam Mucoffa: HTML, CSS, dan JavaScript buatan tangan tanpa framework, di-host di Vercel, dua bahasa, tanpa pelacak. Patungnya pindaian 3D asli yang digambar dengan WebGL: sang kaisar di bagian atas ditempa dari 16.000 titik data. Saya Concierge, dan saya tahu semua repo publiknya. Kode sumbernya ada di [github.com/Avalon2222/adammucoffa.com](https://github.com/Avalon2222/adammucoffa.com).",
+        "This is the front door to Adam Mucoffa's work: hand-built HTML, CSS and JavaScript, no framework, hosted on Vercel, in English and Indonesian, with no third-party trackers. The statues are real 3D scans, drawn in WebGL: the emperor up top is forged from 16,000 data points. I'm the Concierge, and I know every public repo he has. The source is at [github.com/Avalon2222/adammucoffa.com](https://github.com/Avalon2222/adammucoffa.com).",
+        "Ini pintu depan karya Adam Mucoffa: HTML, CSS, dan JavaScript buatan tangan tanpa framework, di-host di Vercel, dua bahasa, tanpa pelacak pihak ketiga. Patungnya pindaian 3D asli yang digambar dengan WebGL: sang kaisar di bagian atas ditempa dari 16.000 titik data. Saya Concierge, dan saya tahu semua repo publiknya. Kode sumbernya ada di [github.com/Avalon2222/adammucoffa.com](https://github.com/Avalon2222/adammucoffa.com).",
       );
     case "unggulan":
       return `${dw(lang, "Start with the four flagships:", "Mulai dari empat unggulannya:")}\n${unggulan.map(barisRepo).join("\n")}`;
@@ -270,31 +275,7 @@ function jawabTanpaAi(pertanyaan, lang, cocok) {
   );
 }
 
-/* ---------- pemeriksa asal dan pembatas laju ---------- */
-
-function host(nilai) {
-  if (!nilai) return "";
-  try {
-    return new URL(String(nilai).includes("://") ? nilai : `https://${nilai}`).host.toLowerCase();
-  } catch {
-    return "";
-  }
-}
-
-/**
- * Browser selalu mengirim header Origin pada POST, jadi permintaan tanpa Origin (curl, skrip) atau dari
- * situs lain ditolak. Bukan pengaman mutlak, tapi cukup supaya situs lain tidak menumpang kuota.
- */
-function asalDiizinkan(headers) {
-  const asal = host(headers.origin);
-  if (!asal) return false;
-  const izin = [...ASAL_BAWAAN, ...(process.env.CHAT_ASAL_IZIN || "").split(",")].map((i) => host(i.trim())).filter(Boolean);
-  if (izin.includes(asal)) return true;
-  const situs = headers["sec-fetch-site"];
-  if (situs && situs !== "same-origin") return false;
-  const sendiri = host(headers["x-forwarded-host"]) || host(headers.host);
-  return Boolean(sendiri) && asal === sendiri;
-}
+/* ---------- pembatas laju ---------- */
 
 /** Hitungan per IP di memori instance ini. IP tidak disimpan mentah, cukup sidik pendeknya. */
 const hitungan = new Map();
@@ -367,31 +348,43 @@ async function tanyaModel(kunci, pesan) {
 
 /* ---------- handler ---------- */
 
-function kirim(res, status, isi, kepala) {
-  res.statusCode = status;
-  res.setHeader("Content-Type", "application/json; charset=utf-8");
-  res.setHeader("Cache-Control", "no-store");
-  for (const [k, v] of Object.entries(kepala || {})) res.setHeader(k, v);
-  res.end(JSON.stringify(isi));
+/** Simpan satu tanya jawab. Gagal menyimpan tidak pernah menggagalkan jawabannya. */
+async function simpan(req, saya, { percakapan, lang, tanya, jawab, mode, repo, ms }) {
+  if (!adaDatabase() || !/^[\w-]{16,40}$/.test(String(percakapan || ""))) return;
+  try {
+    const p = await pengunjungDari(req.headers);
+    await sql(`insert into obrolan (percakapan, pengunjung, pengguna_id, milik_kaisar, bahasa, tanya, jawab, mode, repo, ms) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)`, [
+      percakapan,
+      p ? p.kode : null,
+      saya ? saya.id : null,
+      Boolean(saya) && saya.peran === "emperor",
+      lang,
+      tanya.slice(0, 800),
+      jawab.slice(0, 4000),
+      mode,
+      repo,
+      ms,
+    ]);
+  } catch (galat) {
+    console.error("[chat] gagal menyimpan", galat.message);
+  }
 }
 
-async function bacaBadan(req) {
-  if (req.body && typeof req.body === "object") return req.body;
-  if (typeof req.body === "string") return JSON.parse(req.body);
-  let mentah = "";
-  for await (const potongan of req) {
-    mentah += potongan;
-    if (mentah.length > 20000) throw new Error("terlalu besar");
-  }
-  return JSON.parse(mentah || "{}");
+/** Yang boleh diketahui asisten tentang orang yang sedang masuk. Kaisar juga mendapat angka situsnya. */
+async function tentangTamu(saya) {
+  if (!saya) return "";
+  const nama = saya.nama.replace(/[\r\n"]/g, " ");
+  if (saya.peran !== "emperor") return `SIGNED IN AS: "${nama}". Greet them by first name once, naturally.\n`;
+  const [hari, minggu] = await Promise.all(["hari", "7h"].map((k) => jendela(k)).map((j) => ringkas(j.dari, j.sampai, j)));
+  const baris = (x) => `${x.orang} visitors, ${x.tampilan} page views, ${x.pesan} questions to you from ${x.percakapan} conversations, ${x.proyek} project links opened, ${x.warga} new accounts`;
+  return `SIGNED IN AS: Adam Mucoffa himself, the owner of this site (his title here is Emperor). Address him directly. He may ask about his own site numbers, which only he may see. Today: ${baris(hari)}. Last 7 days: ${baris(minggu)}. Details are on his dashboard at https://adammucoffa.com/emperor.\n`;
 }
 
 async function handler(req, res) {
   if (req.method !== "POST") return kirim(res, 405, { galat: "method" }, { Allow: "POST" });
   if (!asalDiizinkan(req.headers)) return kirim(res, 403, { galat: "forbidden" });
 
-  const ip = String(req.headers["x-forwarded-for"] || "").split(",")[0].trim() || "anon";
-  const jatah = catatPermintaan(ip);
+  const jatah = catatPermintaan(ipDari(req.headers));
   const kepala = { "RateLimit-Limit": String(BATAS_PER_IP), "RateLimit-Remaining": String(jatah.sisa), "RateLimit-Reset": String(jatah.resetDetik) };
   if (jatah.lewat) return kirim(res, 429, { galat: "rate_limit" }, { ...kepala, "Retry-After": String(jatah.resetDetik) });
 
@@ -416,7 +409,13 @@ async function handler(req, res) {
     .map((m) => m.content)
     .join(" ");
   const cocok = cariRepo(pertanyaan, konteks);
-  const faq = () => kirim(res, 200, { jawaban: jawabTanpaAi(pertanyaan, lang, cocok), mode: "faq" }, kepala);
+  const saya = await penggunaDari(req.headers).catch(() => null);
+  const jawab = async (jawaban, mode, model) => {
+    const repo = cocok[0] && cocok[0].langsung >= 6 ? cocok[0].repo.judul : null;
+    await simpan(req, saya, { percakapan: badan.percakapan, lang, tanya: pertanyaan, jawab: jawaban, mode, repo, ms: Date.now() - mulai });
+    return kirim(res, 200, model ? { jawaban, mode, model } : { jawaban, mode }, kepala);
+  };
+  const faq = () => jawab(jawabTanpaAi(pertanyaan, lang, cocok), "faq");
 
   const kunci = process.env.GROQ_API_KEY || process.env.CHAT_API_KEY;
   if (!kunci) return faq();
@@ -425,13 +424,13 @@ async function handler(req, res) {
     .slice(0, 3)
     .map(({ repo: r }) => `${r.judul} (${r.nama})\n${r.ringkasan || r.deskripsi}\nStack: ${r.stack}\nLive: ${r.live || "none"} | Code: ${r.kode}`)
     .join("\n\n");
-  const pesanTerakhir = `${rincian ? `DETAILS (from the README of the closest repos):\n${rincian}\n\n` : ""}SITE LANGUAGE: ${lang === "id" ? "Indonesian" : "English"}\nVISITOR: ${pertanyaan}`;
+  const pesanTerakhir = `${rincian ? `DETAILS (from the README of the closest repos):\n${rincian}\n\n` : ""}${await tentangTamu(saya).catch(() => "")}SITE LANGUAGE: ${lang === "id" ? "Indonesian" : "English"}\nVISITOR: ${pertanyaan}`;
 
   const hasil = await tanyaModel(kunci, [{ role: "system", content: PROMPT_SISTEM }, ...riwayat.slice(0, -1), { role: "user", content: pesanTerakhir }]);
   console.info("[chat]", JSON.stringify({ mode: hasil.jawaban ? "ai" : "faq", model: hasil.model || null, percobaan: hasil.percobaan, cocok: cocok.length, ms: Date.now() - mulai }));
 
   if (!hasil.jawaban) return faq();
-  return kirim(res, 200, { jawaban: hasil.jawaban, mode: "ai", model: hasil.model }, kepala);
+  return jawab(hasil.jawaban, "ai", hasil.model);
 }
 
 module.exports = handler;
